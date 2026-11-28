@@ -180,6 +180,8 @@ a.org-i:hover span{color:var(--accent)}
 .tbar i{width:11px;height:11px;border-radius:50%}
 .tbar i:nth-child(1){background:#FF6B5B}.tbar i:nth-child(2){background:#FFC23D}.tbar i:nth-child(3){background:#2BD27E}
 .tbar span{margin-left:8px;font:12px var(--mono);color:var(--faint)}
+.tbar .auto{margin-left:auto;font:500 11px var(--mono);font-style:normal;color:var(--mintd);background:rgba(18,184,134,.1);padding:2px 9px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.tbar .auto.off{color:var(--faint);background:#F1F4F9}
 .out{flex:1 1 0;min-height:200px;overflow:auto;scrollbar-width:thin;scrollbar-color:#D5DCEA transparent;padding:14px 18px 6px;font:13px/1.75 var(--mono);color:var(--ink2)}
 .ln{white-space:pre-wrap;word-break:break-word}.ln.pre{white-space:pre;word-break:normal}
 .dim{color:var(--faint)}.ok{color:#0EA371}.hl{color:var(--accent)}
@@ -429,7 +431,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
           <ol class="tl" id="tl"></ol>
         </div>
         <section class="tile s-term rv" id="term" aria-label="Interactive terminal">
-          <div class="tbar"><i></i><i></i><i></i><span>hau@saigon ~</span></div>
+          <div class="tbar"><i></i><i></i><i></i><span>hau@saigon ~</span><em class="auto" id="autoTag" aria-live="off"></em></div>
           <div class="out" id="out" aria-live="polite"></div>
           <label class="inrow"><span class="prompt">❯</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
           <div class="chips"><button data-cmd="whoami">whoami</button><button data-cmd="career">career</button><button data-cmd="cka --verify">cka --verify</button><button data-cmd="kubectl get pods">kubectl get pods</button><button data-cmd="help">help</button></div>
@@ -557,7 +559,7 @@ const I18N = {
     "footer":"Host trên GitHub Pages",
     "t.help":"Lệnh: whoami, career, cka --verify, kubectl get pods, projects, contact, clear",
     "t.whoami":"Nguyễn Văn Hậu, DevOps / Platform Engineer · CKA.\nVận hành Kubernetes production cho terra, hạ tầng AI agent cho I-GLOCAL GROUP.",
-    "t.nf":"không tìm thấy lệnh: ","t.nf2":". Gõ help để xem danh sách.","t.boot":"Chào bạn. Terminal này gõ được thật."
+    "t.auto":"● tự chạy","t.paused":"❚❚ tạm dừng","t.nf":"không tìm thấy lệnh: ","t.nf2":". Gõ help để xem danh sách.","t.boot":"Chào bạn. Terminal này gõ được thật."
   },
   en:{
     "nav.about":"About","nav.exp":"Journey","nav.cert":"Certification","nav.work":"Work","nav.contact":"Contact",
@@ -571,7 +573,7 @@ const I18N = {
     "footer":"Hosted on GitHub Pages",
     "t.help":"Commands: whoami, career, cka --verify, kubectl get pods, projects, contact, clear",
     "t.whoami":"Nguyễn Văn Hậu, DevOps / Platform Engineer · CKA.\nRunning production Kubernetes for terra and AI-agent infrastructure for I-GLOCAL GROUP.",
-    "t.nf":"command not found: ","t.nf2":". Type help for the list.","t.boot":"Hi there. This terminal actually works."
+    "t.auto":"● auto","t.paused":"❚❚ paused","t.nf":"command not found: ","t.nf2":". Type help for the list.","t.boot":"Hi there. This terminal actually works."
   }
 };
 
@@ -808,12 +810,14 @@ function run(raw){
   fn ? fn() : line(esc(tx("t.nf")) + esc(c) + esc(tx("t.nf2")), "dim");
 }
 cmd.addEventListener("keydown", e => {
+  lastUser = Date.now();
   if (e.key === "Enter"){ run(cmd.value); cmd.value = ""; }
   else if (e.key === "ArrowUp" && hi > 0){ cmd.value = hist[--hi]; e.preventDefault(); }
   else if (e.key === "ArrowDown"){ hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ""; }
 });
 $("#term").addEventListener("click", e => { if (!e.target.closest("button,a")) cmd.focus({preventScroll:true}); });
-$$("[data-cmd]").forEach(b => b.onclick = () => run(b.dataset.cmd));
+$$("[data-cmd]").forEach(b => b.onclick = () => { lastUser = Date.now(); cmd.value = ""; run(b.dataset.cmd); autoTag(); });
+cmd.addEventListener("focus", () => { lastUser = Date.now(); autoTag(); });
 
 /* Hero garden: bright pebbles inside the hero tile */
 const cv = $("#garden"), ctx = cv.getContext("2d");
@@ -890,11 +894,41 @@ if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv); else add
 /* Boot */
 render(); clock(); resize(); start();
 line(esc(tx("t.boot")), "dim");
-(function boot(){
-  const first = "career";
-  if (RM){ run(first); return; }
-  let i = 0; const iv = setInterval(() => { cmd.value = first.slice(0, ++i); if (i === first.length){ clearInterval(iv); setTimeout(() => { run(first); cmd.value = ""; }, 300); } }, 95);
-})();
+/* Terminal tự chạy: khi terminal hiện trên màn hình thì tự gõ lần lượt các lệnh.
+   Người dùng bấm chip / gõ thì tạm dừng ngay, rảnh 12 giây thì chạy tiếp. */
+const AUTO = ["whoami", "career", "kubectl get pods", "cka --verify", "projects"];
+const IDLE = 12000;
+let lastUser = 0, autoBusy = false, termVisible = false, autoI = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const canAuto = () => !RM && termVisible && !document.hidden && document.activeElement !== cmd && Date.now() - lastUser > IDLE;
+function autoTag(){
+  const t = $("#autoTag"), on = autoBusy || canAuto();
+  t.textContent = RM ? "" : tx(on ? "t.auto" : "t.paused"); t.classList.toggle("off", !on);
+}
+async function typeRun(c){
+  autoBusy = true; autoTag();
+  for (let i = 1; i <= c.length; i++){
+    if (Date.now() - lastUser <= IDLE || document.activeElement === cmd){ cmd.value = ""; autoBusy = false; return false; }
+    cmd.value = c.slice(0, i); await sleep(60 + Math.random() * 60);
+  }
+  await sleep(280);
+  const ok = Date.now() - lastUser > IDLE && document.activeElement !== cmd;
+  if (ok) run(c);
+  cmd.value = ""; autoBusy = false;
+  return ok;
+}
+async function autoLoop(){
+  for (;;){
+    autoTag();
+    if (canAuto()){
+      if (autoI === 0 && out.children.length > 1){ out.innerHTML = ""; line(esc(tx("t.boot")), "dim"); await sleep(500); }
+      if (await typeRun(AUTO[autoI])){ autoI = (autoI + 1) % AUTO.length; await sleep(autoI === 0 ? 4200 : 2400); }
+    } else await sleep(500);
+  }
+}
+if ("IntersectionObserver" in window) new IntersectionObserver(es => { termVisible = es[0].isIntersecting; }, {threshold:.35}).observe($("#term"));
+else termVisible = true;
+if (RM) run("career"); else autoLoop();
 </script>
 </body>
 </html>
