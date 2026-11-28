@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nguyễn Văn Hậu – Portfolio</title>
+<meta name="description" content="Nguyễn Văn Hậu – Senior Software Engineer, AI Agent Engineer, Certified Kubernetes Administrator.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%232F6BFF'/><text x='50' y='67' font-size='48' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'>H</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F9FD; --surface:#FFFFFF; --soft:#EEF3FF; --line:#E3E8F2;
+  --ink:#0E1526; --muted:#5D6779; --accent:#2F6BFF; --mint:#12B886; --peach:#FF8A5B;
+  --sand:rgba(47,107,255,.16);
+  --sans:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:66px}
+.brand{text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.03em}
+.brand i{font-style:normal;color:var(--accent)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;transition:color .2s}
+.nav ul a:hover{color:var(--accent)}
+.pill{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* Hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--bg)}
+#garden{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--bg) 2%,transparent 45%),linear-gradient(to right,rgba(247,249,253,.92) 0%,rgba(247,249,253,0) 58%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(48px,11vh,110px);z-index:2;pointer-events:none}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;padding:6px 14px 6px 7px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px -10px rgba(47,107,255,.5);transition:transform .2s}
+.chip:hover{transform:translateY(-1px)}
+.name{font-weight:700;font-size:clamp(52px,9.6vw,140px);line-height:.95;letter-spacing:-.055em;margin:22px 0 0}
+.name .l{display:block;overflow:hidden;padding-bottom:.08em}
+.name .l span{display:block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.7,0,1) forwards}
+.name .l:nth-child(2) span{animation-delay:.1s}
+.name .l:nth-child(2) span em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise{to{transform:none}}
+.role{font-size:clamp(18px,1.8vw,22px);margin:22px 0 0;color:var(--muted);opacity:0;animation:fade .9s .6s forwards}
+.role b{color:var(--ink);font-weight:600}
+.role a{pointer-events:auto;color:var(--accent);text-decoration:none;font-weight:600}
+@keyframes fade{to{opacity:1}}
+
+/* Sections */
+section.block{padding:clamp(72px,10vw,128px) 0}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(32px,4vw,52px)}
+.head h2{font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.045em;margin:0}
+.head span{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-4px)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,0,1)}
+.rv.in{opacity:1;transform:none}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:start}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.me{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.avatar{width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:28px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--mint))}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.me h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.me p{margin:0;color:var(--muted);font-size:15px}
+.bio{font-size:19px;line-height:1.65;margin:0 0 26px;max-width:48ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.tag.b{background:var(--soft);border-color:transparent;color:var(--accent)}
+
+/* Terminal */
+.term{background:#0E1526;color:#DCE3F1;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:380px;cursor:text;box-shadow:0 30px 60px -30px rgba(14,21,38,.45)}
+.tbar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.tbar i{width:11px;height:11px;border-radius:50%}
+.tbar i:nth-child(1){background:#FF6B5B}.tbar i:nth-child(2){background:#FFC23D}.tbar i:nth-child(3){background:#2BD27E}
+.tbar span{margin-left:10px;font-family:var(--mono);font-size:12px;color:#7D879B}
+.out{flex:1;overflow:auto;padding:16px 18px 6px;font-family:var(--mono);font-size:13.5px;line-height:1.7;max-height:400px}
+.ln{white-space:pre-wrap;word-break:break-word}.ln.pre{white-space:pre;word-break:normal}
+.dim{color:#7D879B}.ok{color:#4BE0A6}.hl{color:#8FB0FF}
+.out a{color:#8FB0FF}
+.prompt{color:#4BE0A6}
+.inrow{display:flex;gap:10px;align-items:center;padding:6px 18px 14px;font-family:var(--mono);font-size:13.5px}
+.inrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:#8FB0FF}
+.chips{padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:12.5px var(--mono);color:#DCE3F1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px 11px;cursor:pointer}
+.chips button:hover{border-color:#8FB0FF}
+
+/* Timeline */
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 44px;max-width:780px}
+.tl::before,.tl .fill{content:"";position:absolute;left:9px;top:10px;width:2px;border-radius:2px;background:var(--line);bottom:10px}
+.tl .fill{background:linear-gradient(var(--mint),var(--accent));bottom:auto;height:0;transition:height .15s linear}
+.tl li{position:relative;padding:0 0 44px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-41px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.tl li.now::before{background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 6px rgba(18,184,134,.18);animation:ping 2.4s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 10px rgba(18,184,134,.06)}}
+.when{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);padding:3px 10px;border-radius:999px}
+.tl li.now .when{color:#0B7A5A;background:rgba(18,184,134,.14)}
+.tl h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.03em;margin:10px 0 2px;line-height:1.2}
+.tl .org{color:var(--muted);margin:0 0 6px;font-weight:500}
+.tl .org a{text-decoration:none;border-bottom:1px solid var(--line)}
+.tl .org a:hover{color:var(--accent);border-color:var(--accent)}
+.tl .amp{margin:0 12px;color:var(--accent)}
+.logo{position:relative;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--c,#2F6BFF);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:-.02em;overflow:hidden;flex:none;vertical-align:middle;box-shadow:0 0 0 1px rgba(14,21,38,.06)}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
+.logo img{opacity:0}.logo.has img{opacity:1}
+.logo.has b{visibility:hidden}
+.logo.sm{width:24px;height:24px;border-radius:7px;font-size:10px}
+.logo.lg{width:44px;height:44px;border-radius:13px;font-size:15px}
+.logo.lg img{padding:5px}
+.org-i{display:inline-flex;align-items:center;gap:9px;text-decoration:none;vertical-align:middle}
+a.org-i:hover span{color:var(--accent)}
+.tl .org{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.tl .org a{border:0}
+.role .org-i{pointer-events:auto;gap:7px;margin:0 2px;color:var(--ink);font-weight:600}
+.cinfo .iss .org-i{gap:10px}
+.tl p.d{margin:0;max-width:58ch}
+
+/* Certification */
+.cert{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+@media (max-width:900px){.cert{grid-template-columns:1fr}}
+.stage{perspective:1200px}
+.ccard{position:relative;aspect-ratio:1.586;border-radius:24px;padding:clamp(22px,3vw,32px);overflow:hidden;color:#fff;
+  background:radial-gradient(90% 90% at 100% 100%,#2BD2A0 0%,transparent 60%),linear-gradient(135deg,#2F6BFF 0%,#3D7BFF 45%,#1FB5A8 100%);
+  box-shadow:0 36px 70px -30px rgba(47,107,255,.65);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,0,1);
+  display:flex;flex-direction:column;justify-content:space-between}
+.ccard.live{transition:transform .08s linear}
+.ccard .hexes{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none;-webkit-mask-image:linear-gradient(135deg,#000 10%,transparent 75%);mask-image:linear-gradient(135deg,#000 10%,transparent 75%)}
+.ccard .sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--sx,30%) var(--sy,20%),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:soft-light}
+.ccard .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.ccard .big{font-weight:700;font-size:clamp(52px,7vw,84px);line-height:.85;letter-spacing:-.05em}
+.ccard .bottom{position:relative}
+.ccard .t{font-size:clamp(14px,1.4vw,17px);font-weight:600;margin:0;opacity:.92}
+.ccard .h{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.03em;margin:2px 0 8px}
+.ccard .m{font-family:var(--mono);font-size:12px;opacity:.8}
+.cinfo h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin:0 0 6px}
+.cinfo .iss{color:var(--muted);margin:0 0 22px}
+.cinfo .tags{margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--accent)}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,0,1),box-shadow .4s,border-color .4s}
+.proj:hover{transform:translateY(-5px);border-color:transparent;box-shadow:0 30px 60px -30px rgba(47,107,255,.45)}
+.proj.wide{grid-column:1/-1;flex-direction:row-reverse}
+.proj.wide .viz{flex:1.15;min-height:320px}
+.proj.wide .pbody{flex:1;justify-content:center;padding:clamp(28px,4vw,48px)}
+.viz{position:relative;min-height:230px;background:var(--g);display:grid;place-items:center;overflow:hidden}
+.viz svg{width:100%;height:100%;max-height:300px;display:block}
+.pbody{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ptop{display:flex;align-items:center;gap:14px}
+.proj .dot{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.proj h3{margin:0;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.04em;line-height:1.15}
+.proj .r{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:500}
+.proj p.d{margin:0;color:#2A3346}
+.stat{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.stat b{font-size:clamp(34px,3.6vw,46px);letter-spacing:-.05em;line-height:1;background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:14px;font-weight:500}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pchips span{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.proj a.go{position:absolute;inset:0;border-radius:26px;z-index:2}
+.proj .arr{position:absolute;top:18px;right:18px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 6px 16px -8px rgba(14,21,38,.3);transition:transform .3s,background .3s,color .3s}
+.proj:hover .arr{transform:rotate(45deg);background:var(--accent);color:#fff}
+@media (max-width:860px){.projects{grid-template-columns:1fr}.proj.wide{flex-direction:column}.proj.wide .viz{min-height:240px}}
+
+/* Project visuals */
+.flow{stroke-dasharray:4 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 2.6s ease-out infinite}
+@keyframes halo{0%{transform:scale(.8);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.node{transition:transform .4s}
+.proj:hover .node{transform:translateY(-2px)}
+.scan{animation:scan 2.8s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(148px)}}
+.typing{animation:typein 2.8s steps(1) infinite}
+.typing:nth-of-type(2){animation-delay:.35s}
+@keyframes typein{0%{opacity:.25}35%,100%{opacity:1}}
+.bar{transform-box:fill-box;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.7,0,1) both}
+.cbar{transform-box:fill-box;transform-origin:bottom;animation:rise2 1.2s cubic-bezier(.2,.7,0,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise2{from{transform:scaleY(0)}}
+
+/* Contact */
+.cbox{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;padding:clamp(32px,5vw,64px);background:#0E1526;color:#fff;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.cbox::before{content:"";position:absolute;z-index:-1;width:620px;height:620px;left:-200px;bottom:-360px;background:radial-gradient(circle,rgba(47,107,255,.45),transparent 65%)}
+.cbox::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-180px;top:-280px;background:radial-gradient(circle,rgba(18,184,134,.35),transparent 65%)}
+.rings{position:absolute;z-index:-1;width:520px;right:-140px;bottom:-200px;opacity:.9;pointer-events:none}
+@media (max-width:860px){.cbox{grid-template-columns:1fr}}
+.avail{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#BDF3DD;background:rgba(18,184,134,.14);border:1px solid rgba(18,184,134,.3);padding:6px 14px 6px 11px;border-radius:999px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#2BD2A0;animation:pulse2 2.2s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(43,210,160,.7)}70%,100%{box-shadow:0 0 0 9px rgba(43,210,160,0)}}
+.cbox h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.055em;line-height:1;margin:20px 0 14px}
+.cbox .cleft>p{color:#AAB4C6;margin:0 0 30px;max-width:40ch;font-size:18px}
+.mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mailbig{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:clamp(16px,1.6vw,19px);padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,#2F6BFF,#1FB5A8);color:#fff;box-shadow:0 16px 36px -16px rgba(47,107,255,.9);transition:transform .2s}
+.mailbig:hover{transform:translateY(-2px)}
+.copy{font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:13px 18px;cursor:pointer;transition:background .2s}
+.copy:hover{background:rgba(255,255,255,.14)}
+.copy.done{background:rgba(18,184,134,.22);border-color:rgba(18,184,134,.5)}
+.clinks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.clinks a,.clinks .row{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(6px);transition:background .25s,transform .25s,border-color .25s}
+.clinks a:hover{background:rgba(255,255,255,.1);border-color:rgba(143,176,255,.5);transform:translateX(4px)}
+.clinks .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1)}
+.clinks .ic .logo{width:40px;height:40px;border-radius:12px}
+.clinks .t{flex:1;min-width:0}
+.clinks .t b{display:block;font-size:15px;font-weight:600}
+.clinks .t span{display:block;font-size:13.5px;color:#9AA5B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clinks .go2{color:#9AA5B8;transition:transform .25s,color .25s}
+.clinks a:hover .go2{transform:translate(2px,-2px);color:#fff}
+footer{padding:32px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .name .l span{transform:none}.role{opacity:1}.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">hau<i>.</i></a>
+    <ul>
+      <li><a href="#about" data-i18n="nav.about"></a></li>
+      <li><a href="#exp" data-i18n="nav.exp"></a></li>
+      <li><a href="#cert" data-i18n="nav.cert"></a></li>
+      <li><a href="#work" data-i18n="nav.work"></a></li>
+      <li><a href="#contact" data-i18n="nav.contact"></a></li>
+    </ul>
+    <button class="pill" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="garden" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <div class="wrap">
+      <a class="chip" href="#cert">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12B886"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Certified Kubernetes Administrator
+      </a>
+      <h1 class="name"><span class="l"><span>Nguyễn</span></span><span class="l"><span><em>Văn Hậu</em></span></span></h1>
+      <p class="role" id="heroRole"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="head rv"><h2 data-i18n="nav.about"></h2><span></span></div>
+      <div class="about rv">
+        <div>
+          <div class="me">
+            <div class="avatar" id="avatar">H</div>
+            <div><h3 id="pname"></h3><p data-i18n="me.sub"></p></div>
+          </div>
+          <p class="bio" data-i18n="bio"></p>
+          <div class="tags" id="skills"></div>
+        </div>
+        <section class="term" id="term" aria-label="Interactive terminal">
+          <div class="tbar"><i></i><i></i><i></i><span>hau@saigon ~</span></div>
+          <div class="out" id="out" aria-live="polite"></div>
+          <label class="inrow"><span class="prompt">❯</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
+          <div class="chips"><button data-cmd="whoami">whoami</button><button data-cmd="career">career</button><button data-cmd="cka --verify">cka --verify</button><button data-cmd="kubectl get pods">kubectl get pods</button><button data-cmd="help">help</button></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="exp">
+    <div class="wrap">
+      <div class="head rv"><h2 data-i18n="nav.exp"></h2><span></span></div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </section>
+
+  <section class="block" id="cert">
+    <div class="wrap">
+      <div class="head rv"><h2 data-i18n="nav.cert"></h2><span></span></div>
+      <div class="cert rv">
+        <div class="stage">
+          <div class="ccard" id="ccard">
+            <svg class="hexes" aria-hidden="true"><defs><pattern id="hx" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(1.2)"><path d="M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08z M14 32.33V48.5" fill="none" stroke="#fff" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx)"/></svg>
+            <div class="sheen"></div>
+            <div class="top">
+              <div class="big" id="cShort"></div>
+              <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="32" cy="32" r="22" fill="rgba(255,255,255,.18)" stroke="#fff"/><path d="M22 32.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="bottom"><p class="t" id="cName"></p><p class="h" id="cHolder"></p><div class="m" id="cMeta"></div></div>
+          </div>
+        </div>
+        <div class="cinfo">
+          <h3 id="cName2"></h3>
+          <p class="iss" id="cIssuer"></p>
+          <div class="tags" id="cDomains"></div>
+          <a class="btn" id="cVerify" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="head rv"><h2 data-i18n="nav.work"></h2><span></span></div>
+      <div class="projects" id="projects"></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="cbox rv">
+        <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#8FB0FF" stroke-opacity=".18">
+          <circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="190"/></g>
+          <circle cx="200" cy="200" r="22" fill="url(#cg)"/><defs><radialGradient id="cg" cx=".35" cy=".3"><stop offset="0" stop-color="#CFE0FF"/><stop offset="1" stop-color="#2F6BFF"/></radialGradient></defs></svg>
+        <div class="cleft">
+          <span class="avail"><i></i><span data-i18n="contact.avail"></span></span>
+          <h2 data-i18n="contact.title"></h2>
+          <p data-i18n="contact.sub"></p>
+          <div class="mailrow">
+            <a class="mailbig" id="mail"></a>
+            <button class="copy" id="copyBtn" type="button"></button>
+          </div>
+        </div>
+        <ul class="clinks" id="clinks"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nguyễn Văn Hậu</span><span data-i18n="footer"></span></div></footer>
+
+<script>
+/* =========================================================
+   EDIT HERE
+   ========================================================= */
+const PROFILE = {
+  name: "Nguyễn Văn Hậu",
+  email: "vanhau02qn@gmail.com",
+  github: "https://github.com/nguyenhau2506",
+  linkedin: "",                        // TODO: optional
+  avatar: "assets/avatar.jpg"
+};
+const CERT = {
+  short: "CKA", name: "Certified Kubernetes Administrator", issuer: "The Linux Foundation",
+  issued: "2026",                      // TODO
+  id: "LF-hkgcfwr66u",
+  verifyUrl: "https://www.credly.com/badges/554e6530-edc2-4920-b285-aa9324ac5f47"
+};
+const LINKS = {
+  terra: "https://terra-plat.vn/vi",
+  terraLinkedin: "https://www.linkedin.com/in/terra-payroll/",
+  igl: "https://www.i-glocal.com/",
+  hcmus: "https://tuyensinh.hcmus.edu.vn/"
+};
+// Logos load in order: your own file in assets/logos/ (if present) → the site's official icon → a monogram.
+const LOGOS = {
+  igl:   { src:"assets/logos/igl.png",   domains:["i-glocal.com"],                       mono:"IGL", color:"#2F6BFF" },
+  terra: { src:"assets/logos/terra.png", domains:["client.terra-plat.vn","terra-plat.vn"], mono:"t",   color:"#12B886" },
+  hcmus: { src:"assets/logos/hcmus.png", domains:["hcmus.edu.vn","tuyensinh.hcmus.edu.vn"], mono:"US",  color:"#0E5BA8" },
+  lf:    { src:"assets/logos/linux-foundation.png", domains:["linuxfoundation.org"],      mono:"LF",  color:"#0E1526" },
+  github:  { domains:["github.com"],   mono:"GH", color:"#24292F" },
+  credly:  { domains:["credly.com"],   mono:"Cr", color:"#FF6B00" },
+  linkedin:{ domains:["linkedin.com"], mono:"in", color:"#0A66C2" }
+};
+// Newest first. "now:true" marks the current role.
+const EXPERIENCE = [
+  { now:true, when:{vi:"Hiện tại", en:"Now"}, title:"AI Agent Engineer",
+    orgs:[ { name:"I-GLOCAL GROUP (IGL)", short:"IGL", logo:"igl", url:() => LINKS.igl },
+           { name:"terra", short:"terra", logo:"terra", url:() => LINKS.terraLinkedin } ],
+    desc:{vi:"Xây dựng AI agent song song cho tập đoàn IGL và nền tảng terra: kết nối LLM với kho tri thức nội bộ và các công cụ làm việc qua MCP.",
+          en:"Building AI agents for both IGL and terra in parallel: connecting LLMs to internal knowledge and work tools through MCP."} },
+  { when:"2025", title:"Senior Software Engineer", orgs:[{ name:"terra, Vina Payroll Outsourcing", short:"terra", logo:"terra", url:() => LINKS.terraLinkedin }],
+    desc:{vi:"Phụ trách backend và hạ tầng cho nền tảng HR và payroll: kiến trúc đa tenant, cấu hình payroll, Kubernetes.",
+          en:"Led backend and infrastructure for the HR and payroll platform: multi-tenant architecture, payroll configuration, Kubernetes."} },
+  { when:"2024", title:"Software Engineer", orgs:[{ name:"terra, Vina Payroll Outsourcing", short:"terra", logo:"terra", url:() => LINKS.terraLinkedin }],
+    desc:{vi:"Phát triển backend Laravel và GraphQL cho hệ thống nhân sự và tính lương.",
+          en:"Built Laravel and GraphQL backend features for the HR and payroll system."} },
+  { when:"", title:{vi:"Cử nhân Công nghệ thông tin", en:"B.Sc. Information Technology"}, orgs:[{ name:{vi:"ĐH Khoa học Tự nhiên – ĐHQG TP.HCM", en:"University of Science, VNU-HCM"}, logo:"hcmus", url:() => LINKS.hcmus }] }
+];
+const PROJECTS = [
+  { wide:true, viz:"agents", g:"linear-gradient(135deg,#EAF1FF 0%,#E8FAF3 100%)", logo:"igl",
+    name:{vi:"AI Agent & MCP Hub", en:"AI Agents & MCP Hub"}, role:"I-GLOCAL GROUP & terra",
+    desc:{vi:"Một lớp MCP chung để agent của tập đoàn truy cập kho tri thức, văn bản pháp luật và các công cụ làm việc nội bộ, kèm thống kê chất lượng truy hồi để đo agent trả lời đúng tới đâu.",
+          en:"A shared MCP layer that lets the group’s agents reach internal knowledge, legal documents and work tools, with retrieval-quality reporting to measure how well agents answer."},
+    chips:["MCP","AI Agents","RAG","vLLM"] },
+  { viz:"terra", g:"linear-gradient(160deg,#E6FAF2 0%,#F4FFFA 100%)", logo:"terra", url:() => LINKS.terra,
+    name:"terra", role:"HR & payroll BPaaS",
+    desc:{vi:"Nền tảng nhân sự và tính lương cho doanh nghiệp FDI và SME tại Việt Nam. Backend đa tenant trên Laravel, GraphQL và Kubernetes.",
+          en:"HR and payroll platform for FDI companies and SMEs in Vietnam. Multi-tenant backend on Laravel, GraphQL and Kubernetes."},
+    chips:["Multi-tenant","Laravel","GraphQL","Kubernetes"] },
+  { viz:"pdf", g:"linear-gradient(160deg,#FFEFE7 0%,#FFF8F3 100%)", icon:"▤",
+    name:"AI PDF → Markdown", role:"Lead developer",
+    stat:{ v:"~95%", l:{vi:"độ chính xác", en:"accuracy"} },
+    desc:{vi:"Chuyển PDF đa ngôn ngữ sang Markdown, xử lý hàng loạt theo thư mục. Chạy hoàn toàn nội bộ: MinerU tách bố cục, LLM tự host bằng vLLM trên GPU A6000.",
+          en:"Converts multilingual PDFs to Markdown in bulk folders. Fully on-prem: MinerU parses layout, a self-hosted LLM runs on vLLM with A6000 GPUs."},
+    chips:["MinerU","vLLM","A6000","Bulk"] }
+];
+const SKILLS = [["AI Agents","b"],["MCP","b"],["Kubernetes","b"],["Laravel"],["GraphQL"],["MySQL"],["Docker"],["vLLM"],["Ollama"],["Linux"]];
+/* ========================================================= */
+
+const I18N = {
+  vi:{
+    "nav.about":"Giới thiệu","nav.exp":"Hành trình","nav.cert":"Chứng chỉ","nav.work":"Dự án","nav.contact":"Liên hệ",
+    "hero.role":"<b>Senior Software Engineer</b>, hiện làm AI Agent cho {igl} và {terra}",
+    "me.sub":"Sài Gòn, Việt Nam",
+    "bio":"Mình bắt đầu từ backend Laravel, lên Senior sau một năm, và giờ tập trung xây AI agent. Mình thích những hệ thống đơn giản, chạy ổn định và có ích thật.",
+    "c.verify":"Xác thực trên Credly ↗","c.issued":"Cấp","p.visit":"Xem",
+    "contact.title":"Cùng làm gì đó nhé?","contact.sub":"Về AI agent, backend hay Kubernetes, cứ gửi mail. Mình thường trả lời trong ngày.","contact.avail":"Sẵn sàng trao đổi","contact.copy":"Sao chép","contact.copied":"Đã sao chép ✓","contact.loc":"Sài Gòn, Việt Nam",
+    "footer":"Host trên GitHub Pages",
+    "t.help":"Lệnh: whoami, career, cka --verify, kubectl get pods, projects, contact, clear",
+    "t.whoami":"Nguyễn Văn Hậu, Senior Software Engineer.\nĐang xây AI agent cho I-GLOCAL GROUP và terra. Certified Kubernetes Administrator.",
+    "t.nf":"không tìm thấy lệnh: ","t.nf2":". Gõ help để xem danh sách.","t.boot":"Chào bạn. Terminal này gõ được thật."
+  },
+  en:{
+    "nav.about":"About","nav.exp":"Journey","nav.cert":"Certification","nav.work":"Work","nav.contact":"Contact",
+    "hero.role":"<b>Senior Software Engineer</b>, now building AI agents for {igl} and {terra}",
+    "me.sub":"Saigon, Vietnam",
+    "bio":"I started on Laravel backends, made Senior a year later, and now focus on building AI agents. I like systems that are simple, stable, and genuinely useful.",
+    "c.verify":"Verify on Credly ↗","c.issued":"Issued","p.visit":"Visit",
+    "contact.title":"Let’s build something?","contact.sub":"AI agents, backend or Kubernetes, just send an email. I usually reply within a day.","contact.avail":"Open to chat","contact.copy":"Copy","contact.copied":"Copied ✓","contact.loc":"Saigon, Vietnam",
+    "footer":"Hosted on GitHub Pages",
+    "t.help":"Commands: whoami, career, cka --verify, kubectl get pods, projects, contact, clear",
+    "t.whoami":"Nguyễn Văn Hậu, Senior Software Engineer.\nBuilding AI agents for I-GLOCAL GROUP and terra. Certified Kubernetes Administrator.",
+    "t.nf":"command not found: ","t.nf2":". Type help for the list.","t.boot":"Hi there. This terminal actually works."
+  }
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
+let lang = store.get("lang") || ((navigator.language||"vi").toLowerCase().startsWith("vi") ? "vi" : "en");
+const tx = k => I18N[lang][k] ?? k;
+const pick = v => v == null ? "" : typeof v === "function" ? v() : typeof v === "string" ? v : (v[lang] ?? "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const logo = (key, size) => { const l = LOGOS[key]; if (!l) return "";
+  const srcs = [...(l.src ? [l.src] : []), ...(l.domains || []).map(d => `https://www.google.com/s2/favicons?domain=${d}&sz=128`)];
+  return `<span class="logo${size ? " " + size : ""}" style="--c:${l.color}"><b>${esc(l.mono)}</b>${srcs.length ? `<img src="${esc(srcs[0])}" data-next="${esc(srcs.slice(1).join("|"))}" alt="" referrerpolicy="no-referrer" onload="logoOk(this)" onerror="logoNext(this)">` : ""}</span>`; };
+window.logoOk = img => { if (img.naturalWidth > 1) img.parentNode.classList.add("has"); else logoNext(img); };
+window.logoNext = img => { const n = (img.dataset.next || "").split("|").filter(Boolean); if (!n.length){ img.remove(); return; } img.dataset.next = n.slice(1).join("|"); img.src = n[0]; };
+const orgHTML = (o, size) => { const inner = `${logo(o.logo, size)}<span>${esc(pick(o.name))}</span>`;
+  return pick(o.url) ? `<a class="org-i" href="${esc(pick(o.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span class="org-i">${inner}</span>`; };
+const linkOr = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+
+/* Project illustrations (original, generic) */
+const VIZ = {
+  agents: () => {
+    const c = {x:220,y:130};
+    const nodes = [
+      {x:220,y:34, t:"LLM · vLLM"},
+      {x:82, y:78, t:"Knowledge"},
+      {x:358,y:78, t:"Chatwork"},
+      {x:82, y:190,t:"Legal DB"},
+      {x:358,y:190,t:"kintone"},
+      {x:220,y:228,t:"Usage stats"}
+    ];
+    const edges = nodes.map(n => `<line x1="${c.x}" y1="${c.y}" x2="${n.x}" y2="${n.y}" stroke="#2F6BFF" stroke-opacity=".55" stroke-width="1.6" class="flow"/>`).join("");
+    const pills = nodes.map(n => { const w = n.t.length * 7 + 30;
+      return `<g class="node"><rect x="${n.x - w/2}" y="${n.y - 15}" width="${w}" height="30" rx="15" fill="#fff" stroke="#DCE5F7"/>
+      <circle cx="${n.x - w/2 + 15}" cy="${n.y}" r="4" fill="#12B886"/>
+      <text x="${n.x - w/2 + 25}" y="${n.y + 4.5}" font-size="12.5" font-weight="600" fill="#0E1526" font-family="Be Vietnam Pro, system-ui, sans-serif">${n.t}</text></g>`; }).join("");
+    return `<svg viewBox="0 0 440 262" preserveAspectRatio="xMidYMid meet">
+      ${edges}
+      <circle cx="${c.x}" cy="${c.y}" r="38" fill="#2F6BFF" opacity=".25" class="halo"/>
+      <circle cx="${c.x}" cy="${c.y}" r="38" fill="url(#ag)"/>
+      <defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#12B886"/></linearGradient></defs>
+      <text x="${c.x}" y="${c.y - 2}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Be Vietnam Pro, system-ui, sans-serif">Agent</text>
+      <text x="${c.x}" y="${c.y + 14}" text-anchor="middle" font-size="10" fill="#fff" opacity=".85" font-family="JetBrains Mono, monospace">MCP</text>
+      ${pills}</svg>`;
+  },
+  terra: () => {
+    const rows = [["Payslips",.92,"#12B886"],["PIT",.74,"#2F6BFF"],["Social insurance",.84,"#12B886"]];
+    const r = rows.map(([t,w,col],i) => { const y = 92 + i * 34;
+      return `<text x="78" y="${y + 4}" font-size="12" fill="#5D6779" font-family="Be Vietnam Pro, system-ui, sans-serif">${t}</text>
+      <rect x="190" y="${y - 5}" width="120" height="10" rx="5" fill="#EEF2F7"/>
+      <rect x="190" y="${y - 5}" width="${120 * w}" height="10" rx="5" fill="${col}" class="bar" style="animation-delay:${.15 * i}s"/>
+      <circle cx="334" cy="${y}" r="8" fill="#E6FAF2"/><path d="M330 ${y} l3 3 5-6" stroke="#12B886" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }).join("");
+    const cols = [.45,.6,.52,.7,.66,.85].map((h,i) => `<rect x="${86 + i * 22}" y="${238 - 44 * h}" width="12" height="${44 * h}" rx="3" fill="${i === 5 ? "#12B886" : "#BDEFD9"}" class="cbar" style="animation-delay:${.08 * i}s"/>`).join("");
+    return `<svg viewBox="0 0 440 262" preserveAspectRatio="xMidYMid meet">
+      <rect x="60" y="28" width="320" height="222" rx="18" fill="#fff" stroke="#D7EFE5"/>
+      <text x="78" y="60" font-size="15" font-weight="700" fill="#0E1526" font-family="Be Vietnam Pro, system-ui, sans-serif">Payroll run</text>
+      <rect x="294" y="44" width="68" height="24" rx="12" fill="#E6FAF2"/><text x="328" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B7A5A" font-family="Be Vietnam Pro, system-ui, sans-serif">Done</text>
+      ${r}
+      <line x1="78" y1="190" x2="362" y2="190" stroke="#EEF2F7"/>
+      ${cols}
+      <text x="230" y="212" font-size="11" fill="#5D6779" font-family="Be Vietnam Pro, system-ui, sans-serif">Headcount</text>
+      <text x="230" y="232" font-size="11" fill="#5D6779" font-family="Be Vietnam Pro, system-ui, sans-serif">Multi-tenant</text>
+      <circle cx="356" cy="208" r="4" fill="#12B886"/><circle cx="356" cy="228" r="4" fill="#2F6BFF"/></svg>`;
+  },
+  pdf: () => {
+    const lines = [0,1,2,3,4,5,6,7].map(i => `<rect x="62" y="${78 + i * 15}" width="${[96,88,100,70,94,82,98,60][i]}" height="6" rx="3" fill="#E6E9F0"/>`).join("");
+    return `<svg viewBox="0 0 440 262" preserveAspectRatio="xMidYMid meet">
+      <g><rect x="44" y="30" width="140" height="196" rx="12" fill="#fff" stroke="#F3D9CC"/>
+        <rect x="58" y="44" width="38" height="18" rx="5" fill="#FF6B5B"/><text x="77" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Be Vietnam Pro, system-ui, sans-serif">PDF</text>
+        ${lines}
+        <rect x="62" y="206" width="50" height="8" rx="3" fill="#FFD9C9"/>
+        <rect x="48" y="66" width="132" height="2.5" rx="1" fill="#FF8A5B" class="scan"/></g>
+      <g transform="translate(206 128)"><circle r="18" fill="#fff" stroke="#F3D9CC"/><path d="M-6 0h12m-5-5 5 5-5 5" stroke="#FF8A5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5">
+        <rect x="236" y="30" width="164" height="196" rx="12" fill="#0E1526"/>
+        <text x="252" y="62" fill="#8FB0FF" class="typing"># Report</text>
+        <text x="252" y="86" fill="#8FB0FF" class="typing">## Overview</text>
+        <text x="252" y="110" fill="#DCE3F1">Paragraph text …</text>
+        <text x="252" y="134" fill="#4BE0A6">- item one</text>
+        <text x="252" y="158" fill="#4BE0A6">- item two</text>
+        <text x="252" y="182" fill="#DCE3F1">| a | b | c |</text>
+        <text x="252" y="204" fill="#7D879B">|---|---|---|</text>
+      </g></svg>`;
+  }
+};
+
+function render(){
+  document.documentElement.lang = lang;
+  $("#langBtn").textContent = lang === "vi" ? "EN" : "VI";
+  $$("[data-i18n]").forEach(el => el.textContent = tx(el.dataset.i18n));
+  $("#heroRole").innerHTML = tx("hero.role").replace("{igl}", orgHTML({name:"I-GLOCAL", logo:"igl", url:LINKS.igl}, "sm")).replace("{terra}", orgHTML({name:"terra", logo:"terra", url:LINKS.terra}, "sm"));
+  $("#pname").textContent = PROFILE.name;
+  $("#skills").innerHTML = SKILLS.map(([s,c]) => `<span class="tag${c ? " " + c : ""}">${esc(s)}</span>`).join("");
+
+  $("#tl").innerHTML = `<span class="fill" id="fill"></span>` + EXPERIENCE.map(e => `
+    <li class="rv${e.now ? " now" : ""}">${pick(e.when) ? `<span class="when">${esc(pick(e.when))}</span>` : ""}
+      <h3>${esc(pick(e.title))}</h3><p class="org">${e.orgs.map(o => orgHTML(o)).join('<span class="amp">&amp;</span>')}</p>${pick(e.desc) ? `<p class="d">${esc(pick(e.desc))}</p>` : ""}</li>`).join("");
+
+  $("#cShort").textContent = CERT.short; $("#cName").textContent = CERT.name; $("#cName2").textContent = CERT.name;
+  $("#cHolder").textContent = PROFILE.name; $("#cIssuer").innerHTML = orgHTML({name:CERT.issuer, logo:"lf"});
+  $("#cMeta").textContent = [CERT.issued && `${tx("c.issued")} ${CERT.issued}`, CERT.id && `ID ${CERT.id}`].filter(Boolean).join("   ");
+  $("#cDomains").innerHTML = ["Cluster Architecture","Workloads & Scheduling","Services & Networking","Storage","Troubleshooting"].map(d => `<span class="tag">${d}</span>`).join("");
+  const vb = $("#cVerify"); vb.textContent = tx("c.verify"); vb.style.display = CERT.verifyUrl ? "" : "none"; if (CERT.verifyUrl) vb.href = CERT.verifyUrl;
+
+  $("#projects").innerHTML = PROJECTS.map(p => `
+    <article class="proj rv${p.wide ? " wide" : ""}">
+      <div class="viz" style="--g:${p.g}" aria-hidden="true">${VIZ[p.viz] ? VIZ[p.viz]() : ""}</div>
+      <div class="pbody">
+        <div class="ptop">${p.logo ? logo(p.logo, "lg") : `<div class="dot">${p.icon}</div>`}
+          <div><h3>${esc(pick(p.name))}</h3><p class="r">${esc(pick(p.role))}</p></div></div>
+        ${p.stat ? `<div class="stat"><b>${esc(p.stat.v)}</b><span>${esc(pick(p.stat.l))}</span></div>` : ""}
+        <p class="d">${esc(pick(p.desc))}</p>
+        <div class="pchips">${(p.chips || []).map(c => `<span>${esc(c)}</span>`).join("")}</div>
+      </div>
+      ${pick(p.url) ? `<span class="arr" aria-hidden="true">↗</span><a class="go" href="${esc(pick(p.url))}" target="_blank" rel="noopener" aria-label="${esc(tx("p.visit"))} ${esc(pick(p.name))}"></a>` : ""}
+    </article>`).join("");
+
+  renderContact(); observe(); onScroll();
+}
+
+/* Contact */
+const MAIL_IC = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>`;
+const PIN_IC = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FB0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+function renderContact(){
+  const m = $("#mail"); m.innerHTML = MAIL_IC + esc(PROFILE.email); m.href = "mailto:" + PROFILE.email;
+  $("#copyBtn").textContent = tx("contact.copy"); $("#copyBtn").classList.remove("done");
+  const arr = `<span class="go2" aria-hidden="true">↗</span>`;
+  const rows = [
+    PROFILE.github && `<li><a href="${esc(PROFILE.github)}" target="_blank" rel="noopener"><span class="ic">${logo("github")}</span><span class="t"><b>GitHub</b><span>${esc(PROFILE.github.replace(/^https?:\/\//, ""))}</span></span>${arr}</a></li>`,
+    PROFILE.linkedin && `<li><a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener"><span class="ic">${logo("linkedin")}</span><span class="t"><b>LinkedIn</b><span>${esc(PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</span></span>${arr}</a></li>`,
+    CERT.verifyUrl && `<li><a href="${esc(CERT.verifyUrl)}" target="_blank" rel="noopener"><span class="ic">${logo("credly")}</span><span class="t"><b>Credly</b><span>${esc(CERT.short)}, ${esc(CERT.id || CERT.name)}</span></span>${arr}</a></li>`,
+    `<li><div class="row"><span class="ic">${PIN_IC}</span><span class="t"><b>${esc(tx("contact.loc"))}</b><span id="ctime"></span></span></div></li>`
+  ].filter(Boolean).join("");
+  $("#clinks").innerHTML = rows; ctick();
+}
+function ctick(){
+  const el = $("#ctime"); if (!el) return;
+  const t = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Ho_Chi_Minh"}).format(new Date());
+  el.textContent = `${t} (GMT+7)`;
+}
+setInterval(ctick, 20000);
+$("#copyBtn").onclick = async () => {
+  const b = $("#copyBtn");
+  try { await navigator.clipboard.writeText(PROFILE.email); }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = PROFILE.email; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(_){} ta.remove(); }
+  b.textContent = tx("contact.copied"); b.classList.add("done");
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = tx("contact.copy"); b.classList.remove("done"); }, 1800);
+};
+
+/* Avatar */
+const av = new Image(); av.alt = PROFILE.name;
+av.onload = () => { $("#avatar").textContent = ""; $("#avatar").appendChild(av); };
+av.src = PROFILE.avatar;
+
+$("#langBtn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; store.set("lang", lang); render(); };
+
+/* Scroll */
+function onScroll(){
+  $("#nav").classList.toggle("solid", scrollY > innerHeight * .5);
+  const tl = $("#tl"), f = $("#fill");
+  if (tl && f){ const r = tl.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .65 - r.top) / r.height)); f.style.height = (p * (r.height - 20)) + "px"; }
+}
+addEventListener("scroll", onScroll, {passive:true});
+let io;
+function observe(){
+  if (RM || !("IntersectionObserver" in window)){ $$(".rv").forEach(e => e.classList.add("in")); return; }
+  io && io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  $$(".rv:not(.in)").forEach(e => io.observe(e));
+}
+
+/* Cert card tilt */
+const card = $("#ccard");
+if (!RM){
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add("live");
+    card.style.setProperty("--ry", ((x - .5) * 16) + "deg"); card.style.setProperty("--rx", ((.5 - y) * 12) + "deg");
+    card.style.setProperty("--sx", (x * 100) + "%"); card.style.setProperty("--sy", (y * 100) + "%");
+  });
+  card.addEventListener("pointerleave", () => { card.classList.remove("live"); card.style.setProperty("--rx","0deg"); card.style.setProperty("--ry","0deg"); });
+}
+
+/* Terminal */
+const out = $("#out"), cmd = $("#cmd"), hist = []; let hi = 0;
+const line = (h, c) => { const d = document.createElement("div"); d.className = "ln" + (c ? " " + c : ""); d.innerHTML = h; out.appendChild(d); out.scrollTop = out.scrollHeight; };
+const CMDS = {
+  help: () => line(esc(tx("t.help")), "dim"),
+  whoami: () => line(esc(tx("t.whoami"))),
+  career: () => EXPERIENCE.filter(e => pick(e.when)).slice().reverse().forEach(e =>
+    line(`<span class="hl">${esc(pick(e.when).padEnd(9))}</span>${esc(pick(e.title))} <span class="dim">@ ${esc(e.orgs.map(o => o.short || pick(o.name)).join(" + "))}</span>${e.now ? ' <span class="ok">●</span>' : ""}`, "pre")),
+  "cka --verify": () => {
+    line(`<span class="ok">✔</span> ${esc(CERT.name)} (${esc(CERT.short)})`);
+    line(`  holder   ${esc(PROFILE.name)}`, "pre");
+    if (CERT.issued) line(`  issued   ${esc(CERT.issued)}`, "pre");
+    if (CERT.id) line(`  id       ${esc(CERT.id)}`, "pre");
+    line(`  status   <span class="ok">ACTIVE</span>`, "pre");
+  },
+  projects: () => PROJECTS.forEach(p => line(`<span class="hl">◆</span> ${esc(pick(p.name))} <span class="dim">${esc(pick(p.role))}</span>`)),
+  contact: () => line(`<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`),
+  "kubectl get pods": () => {
+    line("NAME                      READY  STATUS   AGE", "dim pre");
+    [["agent-gateway-6c9f-k2x","1/1","2d"],["mcp-hub-7d4b-q8m","1/1","5d"],["terra-api-5b8f-pq7","2/2","9d"],["vllm-qwen3-coder-0","1/1","21d"],["coffee-0","1/1","∞"]]
+      .forEach(([n,r,a]) => line(`${n.padEnd(26)}${r.padEnd(7)}<span class="ok">Running</span>  ${a}`, "pre"));
+  },
+  clear: () => out.innerHTML = ""
+};
+function run(raw){
+  const c = raw.trim().replace(/\s+/g, " "); if (!c) return;
+  line(`<span class="prompt">❯</span> ${esc(c)}`); hist.push(c); hi = hist.length;
+  const k = c.toLowerCase();
+  const fn = CMDS[k] || (k.startsWith("kubectl get po") ? CMDS["kubectl get pods"] : k.startsWith("cka") ? CMDS["cka --verify"] : null);
+  fn ? fn() : line(esc(tx("t.nf")) + esc(c) + esc(tx("t.nf2")), "dim");
+}
+cmd.addEventListener("keydown", e => {
+  if (e.key === "Enter"){ run(cmd.value); cmd.value = ""; }
+  else if (e.key === "ArrowUp" && hi > 0){ cmd.value = hist[--hi]; e.preventDefault(); }
+  else if (e.key === "ArrowDown"){ hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ""; }
+});
+$("#term").addEventListener("click", e => { if (!e.target.closest("button,a")) cmd.focus({preventScroll:true}); });
+$$("[data-cmd]").forEach(b => b.onclick = () => run(b.dataset.cmd));
+
+/* Hero garden: bright pebbles */
+const cv = $("#garden"), ctx = cv.getContext("2d");
+let W = 0, H = 0, running = false, t0 = performance.now();
+const GAP = 12;
+const stones = [
+  { fx:.74, fy:.30, r:40, rings:6, c:["#CFE0FF","#6E9BFF"] },
+  { fx:.57, fy:.60, r:24, rings:4, c:["#C9F5E4","#2FC796"] },
+  { fx:.90, fy:.64, r:17, rings:3, c:["#FFE0D2","#FF8A5B"] }
+];
+const cur = { x:0, y:0, tx:0, ty:0, r:13, rings:4, live:false, last:0, s:0, c:["#FFFFFF","#2F6BFF"] };
+function resize(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const narrow = W < 700, k = narrow ? .72 : 1;
+  stones.forEach((s,i) => { s.x = (narrow ? [.72,.36,.86][i] : s.fx) * W; s.y = (narrow ? [.20,.33,.42][i] : s.fy) * H; s.rr = s.r * k; s.zone = s.rr + s.rings * GAP + GAP * .5; });
+  if (!cur.x){ cur.x = cur.tx = W * .5; cur.y = cur.ty = H * .4; }
+  if (RM) draw(0);
+}
+function pebble(s, rot){
+  const r = s.rr;
+  ctx.save(); ctx.translate(s.x, s.y + r * .12); ctx.scale(1, .3);
+  ctx.fillStyle = "rgba(14,21,38,.10)"; ctx.beginPath(); ctx.arc(0, r * .9, r * 1.05, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(rot); ctx.scale(1, .84);
+  const g = ctx.createRadialGradient(-r * .35, -r * .45, r * .08, 0, 0, r);
+  g.addColorStop(0, s.c[0]); g.addColorStop(1, s.c[1]);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+function draw(t){
+  ctx.clearRect(0, 0, W, H);
+  const all = stones.slice();
+  if (cur.s > .02){ cur.zone = (cur.r + cur.rings * GAP + GAP * .5) * cur.s; cur.rr = cur.r * cur.s; all.push(cur); }
+  ctx.lineWidth = 1;
+  all.forEach((s, si) => {
+    const n = s === cur ? Math.round(cur.rings * cur.s) : s.rings;
+    for (let i = 1; i <= n; i++){
+      const rad = s.rr + i * GAP + Math.sin(t * .0012 + i * .8 + si) * .7;
+      if (rad > s.zone) break;
+      ctx.strokeStyle = `rgba(47,107,255,${.24 - i * .025})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, Math.PI * 2); ctx.stroke();
+    }
+  });
+  ctx.strokeStyle = "rgba(47,107,255,.13)";
+  const z2 = all.map(s => s.zone * s.zone);
+  for (let y = GAP / 2; y < H; y += GAP){
+    ctx.beginPath(); let pen = false;
+    for (let x = -4; x <= W + 6; x += 6){
+      const yy = y + Math.sin(x * .0055 + y * .018 + t * .0005) * 1.3;
+      let hit = false;
+      for (let i = 0; i < all.length; i++){ const dx = x - all[i].x, dy = yy - all[i].y; if (dx*dx + dy*dy < z2[i]){ hit = true; break; } }
+      if (hit){ pen = false; continue; }
+      pen ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); pen = true;
+    }
+    ctx.stroke();
+  }
+  stones.forEach((s, i) => pebble(s, i * 1.3));
+  if (cur.s > .02) pebble(cur, .4);
+}
+function loop(now){
+  if (!running) return;
+  const t = now - t0;
+  if (!cur.live || now - cur.last > 4000){ cur.tx = W * (.42 + .22 * Math.sin(t * .00023)); cur.ty = H * (.42 + .16 * Math.sin(t * .00031 + 1)); }
+  cur.x += (cur.tx - cur.x) * .07; cur.y += (cur.ty - cur.y) * .07; cur.s += (1 - cur.s) * .05;
+  draw(t); requestAnimationFrame(loop);
+}
+function start(){ if (!running && !RM && !document.hidden){ running = true; requestAnimationFrame(loop); } }
+const hero = $(".hero");
+hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); cur.tx = e.clientX - r.left; cur.ty = e.clientY - r.top; cur.live = true; cur.last = performance.now(); });
+hero.addEventListener("pointerleave", () => { cur.live = false; });
+new IntersectionObserver(es => es[0].isIntersecting ? start() : (running = false)).observe(hero);
+document.addEventListener("visibilitychange", () => document.hidden ? (running = false) : start());
+addEventListener("resize", resize);
+
+/* Boot */
+render(); resize(); start();
+line(esc(tx("t.boot")), "dim");
+(function boot(){
+  const first = "career";
+  if (RM){ run(first); return; }
+  let i = 0; const iv = setInterval(() => { cmd.value = first.slice(0, ++i); if (i === first.length){ clearInterval(iv); setTimeout(() => { run(first); cmd.value = ""; }, 300); } }, 95);
+})();
+</script>
+</body>
+</html>
