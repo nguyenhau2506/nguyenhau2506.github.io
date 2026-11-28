@@ -235,7 +235,7 @@ a.org-i:hover span{color:var(--accent)}
 @keyframes rise2{from{transform:scaleY(0)}}
 
 /* Screen 4: contact + cert */
-#contact .bento{grid-template-rows:minmax(min-content,1.6fr) minmax(min-content,.6fr)}
+#contact .bento{grid-template-rows:minmax(min-content,1fr)}
 .s-contact{grid-column:span 7;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,44px);background:linear-gradient(135deg,#EDF3FF 0%,#EAFBF4 100%);isolation:isolate}
 .s-contact::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-200px;top:-260px;background:radial-gradient(circle,rgba(47,107,255,.16),transparent 65%)}
 .rings{position:absolute;z-index:-1;width:440px;right:-150px;bottom:-190px;pointer-events:none}
@@ -259,11 +259,6 @@ a.org-i:hover span{color:var(--accent)}
 .clinks .t span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clinks .go2{color:var(--faint);transition:transform .25s,color .25s}
 .clinks a:hover .go2{transform:translate(2px,-2px);color:var(--accent)}
-
-.s-certinfo{grid-column:span 12;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,2.4vw,32px);align-items:center}
-.s-certinfo .badge{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;letter-spacing:-.03em;background:linear-gradient(135deg,#2F6BFF,#1FB5A8);box-shadow:0 14px 30px -16px rgba(47,107,255,.8)}
-.s-certinfo h3{margin:0 0 2px;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.03em}
-.s-certinfo .iss{margin:0 0 10px;color:var(--muted);font-size:14px}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 20px;border-radius:999px;background:var(--accent);color:#fff;white-space:nowrap;transition:transform .2s,box-shadow .3s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--accent)}
 
@@ -292,8 +287,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   .ccard{min-height:230px}
   .proj.side{flex-direction:column}
   .proj.side .viz{flex:none;min-height:220px}
-  .s-certinfo{grid-template-columns:auto 1fr}
-  .s-certinfo .btn{grid-column:1/-1;justify-self:start}
   .s-term{min-height:440px}
   .hero .hint{display:none}
 }
@@ -331,9 +324,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   .mailbig,.copy{justify-content:center;text-align:center}
   .mailbig{font-size:15px;padding:13px 16px;word-break:break-all}
   .rings{width:320px;right:-140px;bottom:-170px}
-  .s-certinfo{grid-template-columns:1fr;gap:12px}
-  .s-certinfo .badge{width:52px;height:52px;border-radius:15px;font-size:16px}
-  .s-certinfo .btn{justify-self:stretch;justify-content:center}
   footer{flex-direction:column;gap:4px;align-items:center;padding:14px 0 calc(10px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:420px){
@@ -342,7 +332,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
 }
 @media (min-width:600px) and (max-width:899px){
   .bento,#top .bento,#exp .bento,#work .bento,#contact .bento{grid-template-columns:1fr 1fr}
-  .s-hero,.s-tl,.s-term,.proj,.s-contact,.s-links,.s-certinfo,.s-bio{grid-column:1/-1!important}
+  .s-hero,.s-tl,.s-term,.proj,.s-contact,.s-links,.s-bio{grid-column:1/-1!important}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -476,15 +466,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
         <div class="tile s-links rv">
           <p class="lbl"><i></i><span data-i18n="links.lbl"></span></p>
           <ul class="clinks" id="clinks"></ul>
-        </div>
-        <div class="tile s-certinfo lift rv">
-          <div class="badge" id="cBadge"></div>
-          <div>
-            <h3 id="cName2"></h3>
-            <p class="iss" id="cIssuer"></p>
-            <div class="tags" id="cDomains"></div>
-          </div>
-          <a class="btn" id="cVerify" target="_blank" rel="noopener"></a>
         </div>
       </div>
       <footer><span>© 2026 Nguyễn Văn Hậu</span><span data-i18n="footer"></span></footer>
@@ -694,13 +675,10 @@ function render(){
     <li class="${e.now ? "now" : ""}">${pick(e.when) ? `<span class="when">${esc(pick(e.when))}</span>` : ""}
       <h3>${esc(pick(e.title))}</h3><p class="org">${e.orgs.map(o => orgHTML(o)).join('<span class="amp">&amp;</span>')}</p>${pick(e.desc) ? `<p class="d">${esc(pick(e.desc))}</p>` : ""}</li>`).join("");
 
-  $("#cShort").textContent = CERT.short; $("#cName").textContent = CERT.name; $("#cName2").textContent = CERT.name;
-  $("#cBadge").textContent = CERT.short;
-  $("#cHolder").textContent = PROFILE.name; $("#cIssuer").innerHTML = orgHTML({name:CERT.issuer, logo:"lf"});
+  $("#cShort").textContent = CERT.short; $("#cName").textContent = CERT.name;
+  $("#cHolder").textContent = PROFILE.name;
   $("#cMeta").innerHTML = [CERT.issued && `<span>${esc(tx("c.issued"))} ${esc(CERT.issued)}</span>`, CERT.id && `<span>ID ${esc(CERT.id)}</span>`].filter(Boolean).join("");
   if (CERT.verifyUrl) $("#ccard").href = CERT.verifyUrl;
-  $("#cDomains").innerHTML = CERT.domains.map(d => `<span class="tag">${esc(d)}</span>`).join("");
-  const vb = $("#cVerify"); vb.textContent = tx("c.verify"); vb.style.display = CERT.verifyUrl ? "" : "none"; if (CERT.verifyUrl) vb.href = CERT.verifyUrl;
 
   $("#projects").innerHTML = PROJECTS.map(p => `
     <article class="tile lift proj rv ${p.wide ? "wide" : "side"}">
