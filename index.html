@@ -353,7 +353,7 @@ const PROFILE = {
   email: "vanhau02qn@gmail.com",
   github: "https://github.com/nguyenhau2506",
   linkedin: "",                        // TODO: optional
-  avatar: "assets/avatar.jpg"
+  avatar: ""                           // tuỳ chọn: "assets/avatar.jpg"
 };
 const CERT = {
   short: "CKA", name: "Certified Kubernetes Administrator", issuer: "The Linux Foundation",
@@ -369,10 +369,10 @@ const LINKS = {
 };
 // Logos load in order: your own file in assets/logos/ (if present) → the site's official icon → a monogram.
 const LOGOS = {
-  igl:   { src:"assets/logos/igl.png",   domains:["i-glocal.com"],                       mono:"IGL", color:"#2F6BFF" },
-  terra: { src:"assets/logos/terra.png", domains:["client.terra-plat.vn","terra-plat.vn"], mono:"t",   color:"#12B886" },
-  hcmus: { src:"assets/logos/hcmus.png", domains:["hcmus.edu.vn","tuyensinh.hcmus.edu.vn"], mono:"US",  color:"#0E5BA8" },
-  lf:    { src:"assets/logos/linux-foundation.png", domains:["linuxfoundation.org"],      mono:"LF",  color:"#0E1526" },
+  igl:   { domains:["i-glocal.com"],                       mono:"IGL", color:"#2F6BFF" },
+  terra: { domains:["client.terra-plat.vn","terra-plat.vn"], mono:"t",   color:"#12B886" },
+  hcmus: { domains:["hcmus.edu.vn","tuyensinh.hcmus.edu.vn"], mono:"US",  color:"#0E5BA8" },
+  lf:    { domains:["linuxfoundation.org"],      mono:"LF",  color:"#0E1526" },
   github:  { domains:["github.com"],   mono:"GH", color:"#24292F" },
   credly:  { domains:["credly.com"],   mono:"Cr", color:"#FF6B00" },
   linkedin:{ domains:["linkedin.com"], mono:"in", color:"#0A66C2" }
@@ -589,7 +589,7 @@ $("#copyBtn").onclick = async () => {
 /* Avatar */
 const av = new Image(); av.alt = PROFILE.name;
 av.onload = () => { $("#avatar").textContent = ""; $("#avatar").appendChild(av); };
-av.src = PROFILE.avatar;
+if (PROFILE.avatar) av.src = PROFILE.avatar;
 
 $("#langBtn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; store.set("lang", lang); render(); };
 
