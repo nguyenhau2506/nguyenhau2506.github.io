@@ -4,178 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nguyễn Văn Hậu – Portfolio</title>
-<meta name="description" content="Nguyễn Văn Hậu – Senior Software Engineer, AI Agent Engineer, Certified Kubernetes Administrator.">
+<meta name="description" content="Nguyễn Văn Hậu – DevOps / Platform Engineer, Certified Kubernetes Administrator. Vận hành Kubernetes production, CI/CD, giám sát và hạ tầng GPU cho AI agent.">
+<meta name="theme-color" content="#F4F6FB">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%232F6BFF'/><text x='50' y='67' font-size='48' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'>H</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F7F9FD; --surface:#FFFFFF; --soft:#EEF3FF; --line:#E3E8F2;
-  --ink:#0E1526; --muted:#5D6779; --accent:#2F6BFF; --mint:#12B886; --peach:#FF8A5B;
-  --sand:rgba(47,107,255,.16);
+  --bg:#F4F6FB; --tile:#FFFFFF; --soft:#EEF3FF; --line:#E4E9F2; --line2:#EDF1F7;
+  --ink:#0E1526; --ink2:#2A3346; --muted:#5D6779; --faint:#8A93A6;
+  --accent:#2F6BFF; --mint:#12B886; --mintd:#0B7A5A; --peach:#FF8A5B;
+  --r:26px; --gap:14px;
+  --sh:0 1px 2px rgba(14,21,38,.04),0 10px 30px -18px rgba(14,21,38,.14);
+  --sh2:0 2px 4px rgba(14,21,38,.04),0 28px 56px -30px rgba(47,107,255,.38);
   --sans:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+/* Nền glow cố định: lớp fixed riêng (GPU), không dùng background-attachment:fixed vì gây giật khi cuộn */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1100px 620px at 8% -8%,rgba(47,107,255,.09),transparent 60%),radial-gradient(900px 560px at 102% 4%,rgba(18,184,134,.08),transparent 62%),radial-gradient(900px 700px at 60% 120%,rgba(47,107,255,.06),transparent 60%)}
 a{color:inherit}
 img{max-width:100%;display:block}
 ::selection{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 clamp(16px,2.6vw,32px)}
 
 /* Nav */
-.nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s}
-.nav.solid{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:32px;height:66px}
-.brand{text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.03em}
+.nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);background:rgba(244,246,251,.72);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(228,233,242,.7)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.03em}
 .brand i{font-style:normal;color:var(--accent)}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-.nav ul a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;transition:color .2s}
-.nav ul a:hover{color:var(--accent)}
-.pill{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;padding:6px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav ul a:hover{color:var(--ink)}
+.nav ul a.on{color:var(--ink);background:var(--tile);box-shadow:0 0 0 1px var(--line)}
+.pill{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
 .pill:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:760px){.nav ul{display:none}}
 
-/* Hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--bg)}
+/* Side dots */
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:8px}
+.dots a{display:block;width:7px;height:7px;border-radius:99px;background:#C7D0E1;transition:height .3s,background .3s}
+.dots a.on{height:22px;background:var(--accent)}
+@media (max-width:899px){.dots{display:none}}
+
+/* Screens + bento */
+.screen{position:relative;padding:76px 0 20px}
+.screen > .wrap{display:flex;flex-direction:column}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:4px 2px 14px}
+.shead h2{margin:0;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.045em;line-height:1.1}
+.shead span{font:500 12px var(--mono);color:var(--faint);letter-spacing:.06em}
+.bento{display:grid;gap:var(--gap);grid-template-columns:repeat(12,minmax(0,1fr))}
+.tile{position:relative;background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,1.7vw,24px);overflow:hidden;box-shadow:var(--sh);transition:transform .45s cubic-bezier(.2,.7,0,1),box-shadow .45s,border-color .45s;min-width:0}
+.tile.lift:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:#D9E2F5}
+.lbl{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+.lbl i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lbl i.g{background:var(--mint)}
+.lbl i.live{background:var(--mint);animation:pulse2 2.2s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(18,184,134,.6)}70%,100%{box-shadow:0 0 0 8px rgba(18,184,134,0)}}
+.rv{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,0,1)}
+.rv.in{opacity:1;transform:none}
+
+/* Screen 1 */
+#top .bento{grid-template-rows:minmax(min-content,1fr) minmax(min-content,1fr) minmax(min-content,.78fr)}
+.s-hero{grid-column:span 8;grid-row:span 2}
+.s-cert{grid-column:span 4}
+.s-now{grid-column:span 4}
+.s-bio{grid-column:span 5}
+.s-stack{grid-column:span 4}
+.s-clock{grid-column:span 3}
+
+.hero{padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;min-height:440px;background:#FBFCFF}
 #garden{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--bg) 2%,transparent 45%),linear-gradient(to right,rgba(247,249,253,.92) 0%,rgba(247,249,253,0) 58%)}
-.hero-copy{position:absolute;left:0;right:0;bottom:clamp(48px,11vh,110px);z-index:2;pointer-events:none}
-.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;padding:6px 14px 6px 7px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px -10px rgba(47,107,255,.5);transition:transform .2s}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(251,252,255,.94) 0%,rgba(251,252,255,.55) 45%,rgba(251,252,255,0) 72%),linear-gradient(to top,rgba(251,252,255,.9) 0%,transparent 40%)}
+.hero > *:not(canvas){position:relative;z-index:2}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:600;padding:5px 13px 5px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px -10px rgba(47,107,255,.45);transition:transform .2s}
 .chip:hover{transform:translateY(-1px)}
-.name{font-weight:700;font-size:clamp(52px,9.6vw,140px);line-height:.95;letter-spacing:-.055em;margin:calc(22px - .28em) 0 0}
+.hint{font:500 11.5px var(--mono);color:var(--faint);letter-spacing:.06em}
+.name{font-weight:700;font-size:clamp(46px,6.4vw,112px);line-height:.95;letter-spacing:-.055em;margin:0}
 .name .l{display:block;overflow:hidden;padding:.28em 0 .08em}
 .name .l + .l{margin-top:-.28em}
 .name .l span{display:block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.7,0,1) forwards}
 .name .l:nth-child(2) span{animation-delay:.1s}
-.name .l:nth-child(2) span em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.name em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes rise{to{transform:none}}
-.role{font-size:clamp(18px,1.8vw,22px);margin:22px 0 0;color:var(--muted);opacity:0;animation:fade .9s .6s forwards}
+.role{font-size:clamp(15.5px,1.35vw,19px);margin:16px 0 0;color:var(--muted);opacity:0;animation:fade .9s .6s forwards;max-width:40ch}
 .role b{color:var(--ink);font-weight:600}
-.role a{pointer-events:auto;color:var(--accent);text-decoration:none;font-weight:600}
 @keyframes fade{to{opacity:1}}
 
-/* Sections */
-section.block{padding:clamp(72px,10vw,128px) 0}
-.head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(32px,4vw,52px)}
-.head h2{font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.045em;margin:0}
-.head span{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-4px)}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,0,1)}
-.rv.in{opacity:1;transform:none}
-
-/* About */
-.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:start}
-@media (max-width:900px){.about{grid-template-columns:1fr}}
-.me{display:flex;gap:18px;align-items:center;margin-bottom:22px}
-.avatar{width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:28px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--mint))}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.me h3{margin:0;font-size:20px;letter-spacing:-.02em}
-.me p{margin:0;color:var(--muted);font-size:15px}
-.bio{font-size:19px;line-height:1.65;margin:0 0 26px;max-width:48ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.tag.b{background:var(--soft);border-color:transparent;color:var(--accent)}
-
-/* Terminal */
-.term{background:#0E1526;color:#DCE3F1;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:380px;cursor:text;box-shadow:0 30px 60px -30px rgba(14,21,38,.45)}
-.tbar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
-.tbar i{width:11px;height:11px;border-radius:50%}
-.tbar i:nth-child(1){background:#FF6B5B}.tbar i:nth-child(2){background:#FFC23D}.tbar i:nth-child(3){background:#2BD27E}
-.tbar span{margin-left:10px;font-family:var(--mono);font-size:12px;color:#7D879B}
-.out{flex:1;overflow:auto;padding:16px 18px 6px;font-family:var(--mono);font-size:13.5px;line-height:1.7;max-height:400px}
-.ln{white-space:pre-wrap;word-break:break-word}.ln.pre{white-space:pre;word-break:normal}
-.dim{color:#7D879B}.ok{color:#4BE0A6}.hl{color:#8FB0FF}
-.out a{color:#8FB0FF}
-.prompt{color:#4BE0A6}
-.inrow{display:flex;gap:10px;align-items:center;padding:6px 18px 14px;font-family:var(--mono);font-size:13.5px}
-.inrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:#8FB0FF}
-.chips{padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:6px}
-.chips button{font:12.5px var(--mono);color:#DCE3F1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px 11px;cursor:pointer}
-.chips button:hover{border-color:#8FB0FF}
-
-/* Timeline */
-.tl{position:relative;list-style:none;margin:0;padding:0 0 0 44px;max-width:780px}
-.tl::before,.tl .fill{content:"";position:absolute;left:9px;top:10px;width:2px;border-radius:2px;background:var(--line);bottom:10px}
-.tl .fill{background:linear-gradient(var(--mint),var(--accent));bottom:auto;height:0;transition:height .15s linear}
-.tl li{position:relative;padding:0 0 44px}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:-41px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
-.tl li.now::before{background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 6px rgba(18,184,134,.18);animation:ping 2.4s infinite}
-@keyframes ping{50%{box-shadow:0 0 0 10px rgba(18,184,134,.06)}}
-.when{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);padding:3px 10px;border-radius:999px}
-.tl li.now .when{color:#0B7A5A;background:rgba(18,184,134,.14)}
-.tl h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.03em;margin:10px 0 2px;line-height:1.2}
-.tl .org{color:var(--muted);margin:0 0 6px;font-weight:500}
-.tl .org a{text-decoration:none;border-bottom:1px solid var(--line)}
-.tl .org a:hover{color:var(--accent);border-color:var(--accent)}
-.tl .amp{margin:0 12px;color:var(--accent)}
-.logo{position:relative;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--c,#2F6BFF);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:-.02em;overflow:hidden;flex:none;vertical-align:middle;box-shadow:0 0 0 1px rgba(14,21,38,.06)}
-.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
-.logo img{opacity:0}.logo.has img{opacity:1}
-.logo.has b{visibility:hidden}
-.logo.sm{width:24px;height:24px;border-radius:7px;font-size:10px}
-.logo.lg{width:44px;height:44px;border-radius:13px;font-size:15px}
-.logo.lg img{padding:5px}
-.org-i{display:inline-flex;align-items:center;gap:9px;text-decoration:none;vertical-align:middle}
-a.org-i:hover span{color:var(--accent)}
-.tl .org{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
-.tl .org a{border:0}
-.role .org-i{pointer-events:auto;gap:7px;margin:0 2px;color:var(--ink);font-weight:600}
-.cinfo .iss .org-i{gap:10px}
-.tl p.d{margin:0;max-width:58ch}
-
-/* Certification */
-.cert{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
-@media (max-width:900px){.cert{grid-template-columns:1fr}}
-.stage{perspective:1200px}
-.ccard{position:relative;aspect-ratio:1.586;border-radius:24px;padding:clamp(22px,3vw,32px);overflow:hidden;color:#fff;
+/* CKA card tile */
+.s-cert{padding:0;border:0;background:none;box-shadow:none;perspective:1000px;overflow:visible}
+.ccard{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%;min-height:210px;border-radius:var(--r);padding:clamp(18px,1.8vw,24px);overflow:hidden;color:#fff;text-decoration:none;
   background:radial-gradient(90% 90% at 100% 100%,#2BD2A0 0%,transparent 60%),linear-gradient(135deg,#2F6BFF 0%,#3D7BFF 45%,#1FB5A8 100%);
-  box-shadow:0 36px 70px -30px rgba(47,107,255,.65);
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,0,1);
-  display:flex;flex-direction:column;justify-content:space-between}
+  box-shadow:0 26px 50px -28px rgba(47,107,255,.75);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,0,1)}
 .ccard.live{transition:transform .08s linear}
 .ccard .hexes{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none;-webkit-mask-image:linear-gradient(135deg,#000 10%,transparent 75%);mask-image:linear-gradient(135deg,#000 10%,transparent 75%)}
-.ccard .sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--sx,30%) var(--sy,20%),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:soft-light}
-.ccard .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
-.ccard .big{font-weight:700;font-size:clamp(52px,7vw,84px);line-height:.85;letter-spacing:-.05em}
-.ccard .bottom{position:relative}
-.ccard .t{font-size:clamp(14px,1.4vw,17px);font-weight:600;margin:0;opacity:.92}
-.ccard .h{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.03em;margin:2px 0 8px}
-.ccard .m{font-family:var(--mono);font-size:12px;opacity:.8}
-.cinfo h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin:0 0 6px}
-.cinfo .iss{color:var(--muted);margin:0 0 22px}
-.cinfo .tags{margin-bottom:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;transition:transform .2s,box-shadow .3s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--accent)}
+.ccard .sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--sx,30%) var(--sy,20%),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:soft-light}
+.ccard .ct{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.ccard .big{font-weight:700;font-size:clamp(46px,4.6vw,68px);line-height:.85;letter-spacing:-.05em}
+.ccard .cb{position:relative}
+.ccard .t{font-size:13.5px;font-weight:600;margin:0;opacity:.92}
+.ccard .h{font-size:clamp(18px,1.6vw,22px);font-weight:700;letter-spacing:-.03em;margin:2px 0 6px}
+.ccard .m{font-family:var(--mono);font-size:11.5px;opacity:.85;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
-/* Projects */
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.proj{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,0,1),box-shadow .4s,border-color .4s}
-.proj:hover{transform:translateY(-5px);border-color:transparent;box-shadow:0 30px 60px -30px rgba(47,107,255,.45)}
-.proj.wide{grid-column:1/-1;flex-direction:row-reverse}
-.proj.wide .viz{flex:1.15;min-height:320px}
-.proj.wide .pbody{flex:1;justify-content:center;padding:clamp(28px,4vw,48px)}
-.viz{position:relative;min-height:230px;background:var(--g);display:grid;place-items:center;overflow:hidden}
-.viz svg{width:100%;height:100%;max-height:300px;display:block}
-.pbody{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
-.ptop{display:flex;align-items:center;gap:14px}
-.proj .dot{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#fff;box-shadow:0 0 0 1px var(--line)}
-.proj h3{margin:0;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.04em;line-height:1.15}
-.proj .r{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:500}
-.proj p.d{margin:0;color:#2A3346}
-.stat{display:flex;align-items:baseline;gap:10px;margin-top:2px}
-.stat b{font-size:clamp(34px,3.6vw,46px);letter-spacing:-.05em;line-height:1;background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--muted);font-size:14px;font-weight:500}
-.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.pchips span{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--accent)}
-.proj a.go{position:absolute;inset:0;border-radius:26px;z-index:2}
-.proj .arr{position:absolute;top:18px;right:18px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 6px 16px -8px rgba(14,21,38,.3);transition:transform .3s,background .3s,color .3s}
+/* Now tile */
+.s-now{display:flex;flex-direction:column}
+.s-now h3{margin:0;font-size:clamp(21px,1.9vw,26px);letter-spacing:-.035em;line-height:1.15}
+.s-now .orgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 10px;font-weight:500;color:var(--ink2);font-size:14.5px}
+.s-now .orgs .amp{color:var(--accent)}
+.s-now p{margin:auto 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+
+/* Bio */
+.me{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.avatar{width:50px;height:50px;border-radius:16px;flex:none;overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--mint))}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.me h3{margin:0;font-size:17px;letter-spacing:-.02em}
+.me p{margin:0;color:var(--muted);font-size:13.5px}
+.bio{font-size:15px;line-height:1.6;margin:0;color:var(--ink2)}
+
+/* Stack */
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;background:#F7F9FD;border:1px solid var(--line)}
+.tag.b{background:var(--soft);border-color:transparent;color:var(--accent);font-weight:600}
+
+/* Clock */
+.s-clock{display:flex;flex-direction:column;background:linear-gradient(160deg,#F2FBF7 0%,#FFFFFF 70%)}
+.bigclock{font:500 clamp(34px,3.2vw,46px)/1 var(--mono);letter-spacing:-.04em;margin:2px 0 6px}
+.bigclock .col{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.s-clock small{color:var(--muted);font-size:13px}
+.avail{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mintd);background:rgba(18,184,134,.1);border:1px solid rgba(18,184,134,.28);padding:4px 11px 4px 9px;border-radius:999px}
+.avail i{width:7px;height:7px;border-radius:50%;background:#2BD2A0;animation:pulse2 2.2s infinite}
+
+/* Logos */
+.logo{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c,#2F6BFF);color:#fff;font-size:10px;font-weight:700;letter-spacing:-.02em;overflow:hidden;flex:none;vertical-align:middle;box-shadow:0 0 0 1px rgba(14,21,38,.07)}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
+.logo img{opacity:0}.logo.has img{opacity:1}
+.logo.has b{visibility:hidden}
+.logo.lg{width:42px;height:42px;border-radius:12px;font-size:14px}
+.logo.lg img{padding:5px}
+.org-i{display:inline-flex;align-items:center;gap:8px;text-decoration:none;vertical-align:middle}
+a.org-i:hover span{color:var(--accent)}
+.role .org-i{gap:6px;margin:0 2px;color:var(--ink);font-weight:600}
+
+/* Screen 2: journey + terminal */
+#exp .bento{grid-template-rows:minmax(min-content,1fr)}
+.s-tl{grid-column:span 7}
+.s-term{grid-column:span 5}
+.tl{position:relative;list-style:none;margin:6px 0 0;padding:0 0 0 30px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(var(--mint),var(--accent) 60%,var(--line))}
+.tl li{position:relative;padding:0 0 clamp(16px,2.2vh,26px)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.tl li.now::before{background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 5px rgba(18,184,134,.18);animation:ping 2.4s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 9px rgba(18,184,134,.05)}}
+.when{display:inline-block;font:500 11.5px var(--mono);color:var(--accent);background:var(--soft);padding:2px 9px;border-radius:999px}
+.tl li.now .when{color:var(--mintd);background:rgba(18,184,134,.12)}
+.tl h3{font-size:clamp(18px,1.6vw,21px);letter-spacing:-.03em;margin:6px 0 2px;line-height:1.25}
+.tl .org{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--muted);margin:2px 0 4px;font-weight:500;font-size:14.5px}
+.tl .amp{color:var(--accent)}
+.tl p.d{margin:0;max-width:62ch;color:var(--ink2);font-size:14.5px;line-height:1.55}
+
+.s-term{padding:0;display:flex;flex-direction:column;background:#FBFCFF;cursor:text;min-height:380px}
+.tbar{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line2);background:#fff}
+.tbar i{width:11px;height:11px;border-radius:50%}
+.tbar i:nth-child(1){background:#FF6B5B}.tbar i:nth-child(2){background:#FFC23D}.tbar i:nth-child(3){background:#2BD27E}
+.tbar span{margin-left:8px;font:12px var(--mono);color:var(--faint)}
+.out{flex:1 1 0;min-height:200px;overflow:auto;padding:14px 18px 6px;font:13px/1.75 var(--mono);color:var(--ink2)}
+.ln{white-space:pre-wrap;word-break:break-word}.ln.pre{white-space:pre;word-break:normal}
+.dim{color:var(--faint)}.ok{color:#0EA371}.hl{color:var(--accent)}
+.out a{color:var(--accent)}
+.prompt{color:var(--mint);font-weight:500}
+.inrow{display:flex;gap:10px;align-items:center;padding:6px 18px 12px;font:13px var(--mono)}
+.inrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--accent)}
+.chips{padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:12px var(--mono);color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;transition:border-color .2s,color .2s}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Screen 3: projects */
+#work .bento{grid-template-rows:minmax(min-content,1fr) minmax(min-content,1fr)}
+.proj{padding:0;display:flex;flex-direction:column}
+.proj.wide{grid-column:span 6;grid-row:span 2}
+.proj.side{grid-column:span 6;flex-direction:row}
+.viz{position:relative;background:var(--g);display:grid;place-items:center;overflow:hidden}
+.proj.wide .viz{flex:1 1 auto;min-height:230px}
+.proj.side .viz{flex:0 0 36%;min-height:180px}
+.proj.side p.d{font-size:14px}
+.viz svg{width:100%;height:100%;max-height:340px;display:block}
+.pbody{padding:clamp(18px,1.7vw,24px);display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}
+.proj.wide .pbody{flex:0 0 auto}
+.ptop{display:flex;align-items:center;gap:12px}
+.proj .dot{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:#fff;box-shadow:0 0 0 1px var(--line);flex:none}
+.proj h3{margin:0;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.04em;line-height:1.15}
+.proj .r{margin:1px 0 0;color:var(--muted);font-size:13px;font-weight:500}
+.proj p.d{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.55}
+.stat{display:flex;align-items:baseline;gap:8px}
+.stat b{font-size:clamp(28px,2.6vw,36px);letter-spacing:-.05em;line-height:1;background:linear-gradient(90deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:13px;font-weight:500}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:2px}
+.pchips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.proj a.go{position:absolute;inset:0;border-radius:var(--r);z-index:3}
+.proj .arr{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 6px 16px -8px rgba(14,21,38,.3);transition:transform .3s,background .3s,color .3s}
 .proj:hover .arr{transform:rotate(45deg);background:var(--accent);color:#fff}
-@media (max-width:860px){.projects{grid-template-columns:1fr}.proj.wide{flex-direction:column}.proj.wide .viz{min-height:240px}}
 
 /* Project visuals */
 .flow{stroke-dasharray:4 7;animation:flow 1.6s linear infinite}
@@ -194,43 +231,72 @@ a.org-i:hover span{color:var(--accent)}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes rise2{from{transform:scaleY(0)}}
 
-/* Contact */
-.cbox{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;padding:clamp(32px,5vw,64px);background:linear-gradient(135deg,#EAF1FF 0%,#E8FAF3 100%);border:1px solid var(--line);color:var(--ink);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
-.cbox::before{content:"";position:absolute;z-index:-1;width:620px;height:620px;left:-200px;bottom:-360px;background:radial-gradient(circle,rgba(47,107,255,.16),transparent 65%)}
-.cbox::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-180px;top:-280px;background:radial-gradient(circle,rgba(18,184,134,.16),transparent 65%)}
-.rings{position:absolute;z-index:-1;width:520px;right:-140px;bottom:-200px;opacity:.9;pointer-events:none}
-@media (max-width:860px){.cbox{grid-template-columns:1fr}}
-.avail{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#0B7A5A;background:rgba(18,184,134,.12);border:1px solid rgba(18,184,134,.3);padding:6px 14px 6px 11px;border-radius:999px}
-.avail i{width:8px;height:8px;border-radius:50%;background:#2BD2A0;animation:pulse2 2.2s infinite}
-@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(43,210,160,.7)}70%,100%{box-shadow:0 0 0 9px rgba(43,210,160,0)}}
-.cbox h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.055em;line-height:1;margin:20px 0 14px}
-.cbox .cleft>p{color:var(--muted);margin:0 0 30px;max-width:40ch;font-size:18px}
+/* Screen 4: contact + cert */
+#contact .bento{grid-template-rows:minmax(min-content,1.6fr) minmax(min-content,.6fr)}
+.s-contact{grid-column:span 7;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,44px);background:linear-gradient(135deg,#EDF3FF 0%,#EAFBF4 100%);isolation:isolate}
+.s-contact::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-200px;top:-260px;background:radial-gradient(circle,rgba(47,107,255,.16),transparent 65%)}
+.rings{position:absolute;z-index:-1;width:440px;right:-150px;bottom:-190px;pointer-events:none}
+.s-contact h2{font-size:clamp(34px,4vw,58px);letter-spacing:-.055em;line-height:1.02;margin:16px 0 12px}
+.s-contact > p{color:var(--muted);margin:0 0 26px;max-width:42ch;font-size:16.5px}
 .mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.mailbig{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:clamp(16px,1.6vw,19px);padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,#2F6BFF,#1FB5A8);color:#fff;box-shadow:0 16px 36px -16px rgba(47,107,255,.9);transition:transform .2s}
+.mailbig{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:clamp(15px,1.4vw,18px);padding:13px 21px;border-radius:999px;background:linear-gradient(90deg,#2F6BFF,#1FB5A8);color:#fff;box-shadow:0 16px 36px -16px rgba(47,107,255,.9);transition:transform .2s}
 .mailbig:hover{transform:translateY(-2px)}
-.copy{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:13px 18px;cursor:pointer;transition:background .2s}
+.copy{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer;transition:border-color .2s,color .2s}
 .copy:hover{border-color:var(--accent);color:var(--accent)}
-.copy.done{background:#E6FAF2;border-color:rgba(18,184,134,.5);color:#0B7A5A}
-.clinks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.clinks a,.clinks .row{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.78);border:1px solid var(--line);backdrop-filter:blur(6px);transition:background .25s,transform .25s,border-color .25s}
-.clinks a:hover{background:#fff;border-color:rgba(47,107,255,.45);transform:translateX(4px)}
-.clinks .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--soft)}
-.clinks .ic .logo{width:40px;height:40px;border-radius:12px}
+.copy.done{background:#E6FAF2;border-color:rgba(18,184,134,.5);color:var(--mintd)}
+
+.s-links{grid-column:span 5;display:flex;flex-direction:column}
+.clinks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center}
+.clinks a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:12px 14px;border-radius:16px;background:#F8FAFD;border:1px solid var(--line2);transition:background .25s,transform .25s,border-color .25s}
+.clinks a:hover{background:#fff;border-color:rgba(47,107,255,.45);transform:translateX(3px)}
+.clinks .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--soft)}
+.clinks .ic .logo{width:38px;height:38px;border-radius:11px}
 .clinks .t{flex:1;min-width:0}
-.clinks .t b{display:block;font-size:15px;font-weight:600}
-.clinks .t span{display:block;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clinks .go2{color:var(--muted);transition:transform .25s,color .25s}
+.clinks .t b{display:block;font-size:14.5px;font-weight:600}
+.clinks .t span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clinks .go2{color:var(--faint);transition:transform .25s,color .25s}
 .clinks a:hover .go2{transform:translate(2px,-2px);color:var(--accent)}
-/* Snap: mỗi mục một màn hình */
-@media (min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
-  html{scroll-snap-type:y mandatory}
-  .hero,section.block{scroll-snap-align:start;scroll-snap-stop:always}
-  section.block{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px}
-  section.block > .wrap{width:100%}
-  footer{scroll-snap-align:end}
+
+.s-certinfo{grid-column:span 12;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,2.4vw,32px);align-items:center}
+.s-certinfo .badge{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;letter-spacing:-.03em;background:linear-gradient(135deg,#2F6BFF,#1FB5A8);box-shadow:0 14px 30px -16px rgba(47,107,255,.8)}
+.s-certinfo h3{margin:0 0 2px;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.03em}
+.s-certinfo .iss{margin:0 0 10px;color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 20px;border-radius:999px;background:var(--accent);color:#fff;white-space:nowrap;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--accent)}
+
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px;padding:16px 4px 0}
+
+/* Desktop: one screen per section, snapping */
+@media (min-width:900px) and (min-height:640px){
+  .screen{min-height:100vh;min-height:100svh;display:flex}
+  .screen > .wrap{flex:1}
+  .bento{flex:1}
 }
-footer{padding:32px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+  /* proximity: cuộn tự do, chỉ hút nhẹ về đầu mục khi dừng gần — không giật như mandatory */
+  html{scroll-snap-type:y proximity}
+  .screen{scroll-snap-align:start}
+}
+
+/* Tablet / phone: single column, natural scroll */
+@media (max-width:899px){
+  .bento,#top .bento,#exp .bento,#work .bento,#contact .bento{grid-template-columns:1fr;grid-template-rows:none}
+  .bento > *{grid-column:auto!important;grid-row:auto!important}
+  .screen{padding:70px 0 8px}
+  #top{padding-top:74px}
+  .hero{min-height:min(78svh,620px)}
+  .s-cert{height:230px}
+  .proj.side{flex-direction:column}
+  .proj.side .viz{flex:none;min-height:220px}
+  .s-certinfo{grid-template-columns:auto 1fr}
+  .s-certinfo .btn{grid-column:1/-1;justify-self:start}
+  .s-term{min-height:440px}
+  .hero .hint{display:none}
+}
+@media (min-width:600px) and (max-width:899px){
+  .bento,#top .bento,#exp .bento,#work .bento,#contact .bento{grid-template-columns:1fr 1fr}
+  .s-hero,.s-tl,.s-term,.proj,.s-contact,.s-links,.s-certinfo,.s-bio{grid-column:1/-1!important}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -243,45 +309,89 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top">hau<i>.</i></a>
-    <ul>
-      <li><a href="#about" data-i18n="nav.about"></a></li>
+    <ul id="navlinks">
+      <li><a href="#top" data-i18n="nav.about"></a></li>
       <li><a href="#exp" data-i18n="nav.exp"></a></li>
-      <li><a href="#cert" data-i18n="nav.cert"></a></li>
       <li><a href="#work" data-i18n="nav.work"></a></li>
       <li><a href="#contact" data-i18n="nav.contact"></a></li>
     </ul>
     <button class="pill" id="langBtn" aria-label="Switch language">EN</button>
   </div>
 </nav>
-
-<header class="hero" id="top">
-  <canvas id="garden" aria-hidden="true"></canvas>
-  <div class="hero-copy">
-    <div class="wrap">
-      <a class="chip" href="#cert">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12B886"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Certified Kubernetes Administrator
-      </a>
-      <h1 class="name"><span class="l"><span>Nguyễn</span></span><span class="l"><span><em>Văn Hậu</em></span></span></h1>
-      <p class="role" id="heroRole"></p>
-    </div>
-  </div>
-</header>
+<div class="dots" id="dots" aria-hidden="true"><a href="#top"></a><a href="#exp"></a><a href="#work"></a><a href="#contact"></a></div>
 
 <main>
-  <section class="block" id="about">
+  <!-- 01 · Home -->
+  <section class="screen" id="top">
     <div class="wrap">
-      <div class="head rv"><h2 data-i18n="nav.about"></h2><span></span></div>
-      <div class="about rv">
-        <div>
+      <div class="bento">
+        <header class="tile hero s-hero rv">
+          <canvas id="garden" aria-hidden="true"></canvas>
+          <div class="top">
+            <a class="chip" href="#contact">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12B886"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Certified Kubernetes Administrator
+            </a>
+            <span class="hint">01 / 04</span>
+          </div>
+          <div>
+            <h1 class="name"><span class="l"><span>Nguyễn</span></span><span class="l"><span><em>Văn Hậu</em></span></span></h1>
+            <p class="role" id="heroRole"></p>
+          </div>
+        </header>
+
+        <div class="tile s-cert rv">
+          <a class="ccard" id="ccard" target="_blank" rel="noopener">
+            <svg class="hexes" aria-hidden="true"><defs><pattern id="hx" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(1.2)"><path d="M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08z M14 32.33V48.5" fill="none" stroke="#fff" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx)"/></svg>
+            <div class="sheen"></div>
+            <div class="ct">
+              <div class="big" id="cShort"></div>
+              <svg width="50" height="50" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="32" cy="32" r="22" fill="rgba(255,255,255,.18)" stroke="#fff"/><path d="M22 32.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="cb"><p class="t" id="cName"></p><p class="h" id="cHolder"></p><div class="m" id="cMeta"></div></div>
+          </a>
+        </div>
+
+        <div class="tile s-now lift rv">
+          <p class="lbl"><i class="live"></i><span data-i18n="now.lbl"></span></p>
+          <h3 id="nowTitle"></h3>
+          <div class="orgs" id="nowOrgs"></div>
+          <p id="nowDesc"></p>
+        </div>
+
+        <div class="tile s-bio lift rv">
           <div class="me">
             <div class="avatar" id="avatar">H</div>
             <div><h3 id="pname"></h3><p data-i18n="me.sub"></p></div>
           </div>
           <p class="bio" data-i18n="bio"></p>
+        </div>
+
+        <div class="tile s-stack lift rv">
+          <p class="lbl"><i></i><span data-i18n="stack.lbl"></span></p>
           <div class="tags" id="skills"></div>
         </div>
-        <section class="term" id="term" aria-label="Interactive terminal">
+
+        <div class="tile s-clock lift rv">
+          <p class="lbl"><i class="g"></i><span data-i18n="clock.lbl"></span></p>
+          <div class="bigclock" id="bigclock">--:--</div>
+          <small>GMT+7 · <span data-i18n="me.sub"></span></small>
+          <span class="avail"><i></i><span data-i18n="contact.avail"></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Journey + terminal -->
+  <section class="screen" id="exp">
+    <div class="wrap">
+      <div class="shead rv"><h2 data-i18n="nav.exp"></h2><span>02 / 04</span></div>
+      <div class="bento">
+        <div class="tile s-tl lift rv">
+          <p class="lbl"><i></i><span data-i18n="tl.lbl"></span></p>
+          <ol class="tl" id="tl"></ol>
+        </div>
+        <section class="tile s-term rv" id="term" aria-label="Interactive terminal">
           <div class="tbar"><i></i><i></i><i></i><span>hau@saigon ~</span></div>
           <div class="out" id="out" aria-live="polite"></div>
           <label class="inrow"><span class="prompt">❯</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
@@ -291,53 +401,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="block" id="exp">
+  <!-- 03 · Work -->
+  <section class="screen" id="work">
     <div class="wrap">
-      <div class="head rv"><h2 data-i18n="nav.exp"></h2><span></span></div>
-      <ol class="tl" id="tl"></ol>
+      <div class="shead rv"><h2 data-i18n="nav.work"></h2><span>03 / 04</span></div>
+      <div class="bento" id="projects"></div>
     </div>
   </section>
 
-  <section class="block" id="cert">
+  <!-- 04 · Contact + certification -->
+  <section class="screen" id="contact">
     <div class="wrap">
-      <div class="head rv"><h2 data-i18n="nav.cert"></h2><span></span></div>
-      <div class="cert rv">
-        <div class="stage">
-          <div class="ccard" id="ccard">
-            <svg class="hexes" aria-hidden="true"><defs><pattern id="hx" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(1.2)"><path d="M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08z M14 32.33V48.5" fill="none" stroke="#fff" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx)"/></svg>
-            <div class="sheen"></div>
-            <div class="top">
-              <div class="big" id="cShort"></div>
-              <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="32" cy="32" r="22" fill="rgba(255,255,255,.18)" stroke="#fff"/><path d="M22 32.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="bottom"><p class="t" id="cName"></p><p class="h" id="cHolder"></p><div class="m" id="cMeta"></div></div>
-          </div>
-        </div>
-        <div class="cinfo">
-          <h3 id="cName2"></h3>
-          <p class="iss" id="cIssuer"></p>
-          <div class="tags" id="cDomains"></div>
-          <a class="btn" id="cVerify" target="_blank" rel="noopener"></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="work">
-    <div class="wrap">
-      <div class="head rv"><h2 data-i18n="nav.work"></h2><span></span></div>
-      <div class="projects" id="projects"></div>
-    </div>
-  </section>
-
-  <section class="block" id="contact">
-    <div class="wrap">
-      <div class="cbox rv">
-        <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#2F6BFF" stroke-opacity=".12">
-          <circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="190"/></g>
-          <circle cx="200" cy="200" r="22" fill="url(#cg)"/><defs><radialGradient id="cg" cx=".35" cy=".3"><stop offset="0" stop-color="#CFE0FF"/><stop offset="1" stop-color="#2F6BFF"/></radialGradient></defs></svg>
-        <div class="cleft">
-          <span class="avail"><i></i><span data-i18n="contact.avail"></span></span>
+      <div class="shead rv"><h2 data-i18n="nav.contact"></h2><span>04 / 04</span></div>
+      <div class="bento">
+        <div class="tile s-contact rv">
+          <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#2F6BFF" stroke-opacity=".13">
+            <circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="190"/></g>
+            <circle cx="200" cy="200" r="22" fill="url(#cg)"/><defs><radialGradient id="cg" cx=".35" cy=".3"><stop offset="0" stop-color="#CFE0FF"/><stop offset="1" stop-color="#2F6BFF"/></radialGradient></defs></svg>
+          <span class="avail" style="margin:0"><i></i><span data-i18n="contact.avail"></span></span>
           <h2 data-i18n="contact.title"></h2>
           <p data-i18n="contact.sub"></p>
           <div class="mailrow">
@@ -345,13 +426,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <button class="copy" id="copyBtn" type="button"></button>
           </div>
         </div>
-        <ul class="clinks" id="clinks"></ul>
+        <div class="tile s-links rv">
+          <p class="lbl"><i></i><span data-i18n="links.lbl"></span></p>
+          <ul class="clinks" id="clinks"></ul>
+        </div>
+        <div class="tile s-certinfo lift rv">
+          <div class="badge" id="cBadge"></div>
+          <div>
+            <h3 id="cName2"></h3>
+            <p class="iss" id="cIssuer"></p>
+            <div class="tags" id="cDomains"></div>
+          </div>
+          <a class="btn" id="cVerify" target="_blank" rel="noopener"></a>
+        </div>
       </div>
+      <footer><span>© 2026 Nguyễn Văn Hậu</span><span data-i18n="footer"></span></footer>
     </div>
   </section>
 </main>
-
-<footer><div class="wrap"><span>© 2026 Nguyễn Văn Hậu</span><span data-i18n="footer"></span></div></footer>
 
 <script>
 /* =========================================================
@@ -368,13 +460,15 @@ const CERT = {
   short: "CKA", name: "Certified Kubernetes Administrator", issuer: "The Linux Foundation",
   issued: "2026",                      // TODO
   id: "LF-hkgcfwr66u",
-  verifyUrl: "https://www.credly.com/badges/554e6530-edc2-4920-b285-aa9324ac5f47"
+  verifyUrl: "https://www.credly.com/badges/554e6530-edc2-4920-b285-aa9324ac5f47",
+  domains: ["Cluster Architecture","Workloads & Scheduling","Services & Networking","Storage","Troubleshooting"]
 };
 const LINKS = {
   terra: "https://terra-plat.vn/vi",
   terraLinkedin: "https://www.linkedin.com/in/terra-payroll/",
   igl: "https://www.i-glocal.com/",
-  hcmus: "https://tuyensinh.hcmus.edu.vn/"
+  hcmus: "https://tuyensinh.hcmus.edu.vn/",
+  source: "https://github.com/nguyenhau2506/nguyenhau2506.github.io"
 };
 // Logos load in order: your own file in assets/logos/ (if present) → the site's official icon → a monogram.
 const LOGOS = {
@@ -388,63 +482,67 @@ const LOGOS = {
 };
 // Newest first. "now:true" marks the current role.
 const EXPERIENCE = [
-  { now:true, when:{vi:"Hiện tại", en:"Now"}, title:"AI Agent Engineer",
+  { now:true, when:{vi:"Hiện tại", en:"Now"}, title:"AI Agent & Platform Engineer",
     orgs:[ { name:"I-GLOCAL GROUP (IGL)", short:"IGL", logo:"igl", url:() => LINKS.igl },
            { name:"terra", short:"terra", logo:"terra", url:() => LINKS.terraLinkedin } ],
-    desc:{vi:"Xây dựng AI agent song song cho tập đoàn IGL và nền tảng terra: kết nối LLM với kho tri thức nội bộ và các công cụ làm việc qua MCP.",
-          en:"Building AI agents for both IGL and terra in parallel: connecting LLMs to internal knowledge and work tools through MCP."} },
+    desc:{vi:"Xây AI agent cho IGL và terra, kiêm luôn hạ tầng phía sau: LLM tự host bằng vLLM trên GPU, MCP server và Grafana chạy trên Kubernetes, theo dõi chất lượng và tài nguyên.",
+          en:"Building AI agents for IGL and terra while owning the infrastructure behind them: self-hosted LLMs on vLLM/GPU, MCP servers and Grafana on Kubernetes, quality and resource monitoring."} },
   { when:"2025", title:"Senior Software Engineer", orgs:[{ name:"terra, Vina Payroll Outsourcing", short:"terra", logo:"terra", url:() => LINKS.terraLinkedin }],
-    desc:{vi:"Phụ trách backend và hạ tầng cho nền tảng HR và payroll: kiến trúc đa tenant, cấu hình payroll, Kubernetes.",
-          en:"Led backend and infrastructure for the HR and payroll platform: multi-tenant architecture, payroll configuration, Kubernetes."} },
+    desc:{vi:"Phụ trách hạ tầng production của terra: cụm Kubernetes hơn 20 pod (API, queue worker tách theo hàng đợi, cron, 3 frontend), NGINX Ingress + SSL, HPA tự co giãn, pipeline GitLab CI build image cho uat/stg/production, giám sát Prometheus · Grafana · Loki, MySQL Galera.",
+          en:"Owned terra's production infrastructure: a 20+ pod Kubernetes cluster (API, queue-split workers, cron, 3 frontends), NGINX Ingress + SSL, HPA autoscaling, GitLab CI pipelines building images for uat/stg/production, Prometheus · Grafana · Loki monitoring, MySQL Galera."} },
   { when:"2024", title:"Software Engineer", orgs:[{ name:"terra, Vina Payroll Outsourcing", short:"terra", logo:"terra", url:() => LINKS.terraLinkedin }],
-    desc:{vi:"Phát triển backend Laravel và GraphQL cho hệ thống nhân sự và tính lương.",
-          en:"Built Laravel and GraphQL backend features for the HR and payroll system."} },
+    desc:{vi:"Phát triển backend Laravel và GraphQL cho hệ thống nhân sự và tính lương, container hoá dịch vụ bằng Docker.",
+          en:"Built Laravel and GraphQL backend features for the HR and payroll system and containerised services with Docker."} },
   { when:"", title:{vi:"Cử nhân Công nghệ thông tin", en:"B.Sc. Information Technology"}, orgs:[{ name:{vi:"ĐH Khoa học Tự nhiên – ĐHQG TP.HCM", en:"University of Science, VNU-HCM"}, logo:"hcmus", url:() => LINKS.hcmus }] }
 ];
 const PROJECTS = [
   { wide:true, viz:"agents", g:"linear-gradient(135deg,#EAF1FF 0%,#E8FAF3 100%)", logo:"igl",
     name:{vi:"AI Agent & MCP Hub", en:"AI Agents & MCP Hub"}, role:"I-GLOCAL GROUP & terra",
-    desc:{vi:"Một lớp MCP chung để agent của tập đoàn truy cập kho tri thức, văn bản pháp luật và các công cụ làm việc nội bộ, kèm thống kê chất lượng truy hồi để đo agent trả lời đúng tới đâu.",
-          en:"A shared MCP layer that lets the group’s agents reach internal knowledge, legal documents and work tools, with retrieval-quality reporting to measure how well agents answer."},
-    chips:["MCP","AI Agents","RAG","vLLM"] },
+    desc:{vi:"Một lớp MCP chung để agent của tập đoàn truy cập kho tri thức, văn bản pháp luật và công cụ làm việc nội bộ. Triển khai trên Kubernetes với OAuth, LLM tự host bằng vLLM, có thống kê chất lượng truy hồi.",
+          en:"A shared MCP layer that lets the group’s agents reach internal knowledge, legal documents and work tools. Deployed on Kubernetes with OAuth, self-hosted LLMs on vLLM, plus retrieval-quality reporting."},
+    chips:["Kubernetes","MCP","vLLM","OAuth"] },
   { viz:"terra", g:"linear-gradient(160deg,#E6FAF2 0%,#F4FFFA 100%)", logo:"terra", url:() => LINKS.terra,
-    name:"terra", role:"HR & payroll BPaaS",
-    desc:{vi:"Nền tảng nhân sự và tính lương cho doanh nghiệp FDI và SME tại Việt Nam. Backend đa tenant trên Laravel, GraphQL và Kubernetes.",
-          en:"HR and payroll platform for FDI companies and SMEs in Vietnam. Multi-tenant backend on Laravel, GraphQL and Kubernetes."},
-    chips:["Multi-tenant","Laravel","GraphQL","Kubernetes"] },
+    name:{vi:"terra trên Kubernetes", en:"terra on Kubernetes"}, role:{vi:"Hạ tầng & backend", en:"Infrastructure & backend"},
+    desc:{vi:"Nền tảng HR & payroll đa tenant cho doanh nghiệp FDI/SME. Hơn 20 pod: API, worker tách theo hàng đợi (lương, mail, file…), cron, 3 frontend; Ingress + SSL, HPA, CI/CD GitLab, giám sát Grafana.",
+          en:"Multi-tenant HR & payroll platform for FDI/SME companies. 20+ pods: API, queue-split workers (payroll, mail, files…), cron, 3 frontends; Ingress + SSL, HPA, GitLab CI/CD, Grafana monitoring."},
+    chips:["Kubernetes","HPA","GitLab CI","Grafana"] },
   { viz:"pdf", g:"linear-gradient(160deg,#FFEFE7 0%,#FFF8F3 100%)", icon:"▤",
-    name:"AI PDF → Markdown", role:"Lead developer",
+    name:"AI PDF → Markdown", role:{vi:"Lead developer · hạ tầng GPU", en:"Lead developer · GPU infra"},
     stat:{ v:"~95%", l:{vi:"độ chính xác", en:"accuracy"} },
     desc:{vi:"Chuyển PDF đa ngôn ngữ sang Markdown, xử lý hàng loạt theo thư mục. Chạy hoàn toàn nội bộ: MinerU tách bố cục, LLM tự host bằng vLLM trên GPU A6000.",
           en:"Converts multilingual PDFs to Markdown in bulk folders. Fully on-prem: MinerU parses layout, a self-hosted LLM runs on vLLM with A6000 GPUs."},
     chips:["MinerU","vLLM","A6000","Bulk"] }
 ];
-const SKILLS = [["AI Agents","b"],["MCP","b"],["Kubernetes","b"],["Laravel"],["GraphQL"],["MySQL"],["Docker"],["vLLM"],["Ollama"],["Linux"]];
+const SKILLS = [["Kubernetes","b"],["Docker","b"],["GitLab CI/CD","b"],["Linux","b"],["NGINX Ingress"],["Prometheus"],["Grafana"],["Loki"],["MySQL Galera"],["vLLM · GPU"],["AI Agents"],["MCP"],["Laravel"]];
 /* ========================================================= */
 
 const I18N = {
   vi:{
     "nav.about":"Giới thiệu","nav.exp":"Hành trình","nav.cert":"Chứng chỉ","nav.work":"Dự án","nav.contact":"Liên hệ",
-    "hero.role":"<b>Senior Software Engineer</b>, hiện làm AI Agent cho {igl} và {terra}",
+    "hero.role":"<b>DevOps / Platform Engineer</b>, vận hành Kubernetes production và hạ tầng AI agent cho {igl} và {terra}",
     "me.sub":"Sài Gòn, Việt Nam",
-    "bio":"Mình bắt đầu từ backend Laravel, lên Senior sau một năm, và giờ tập trung xây AI agent. Mình thích những hệ thống đơn giản, chạy ổn định và có ích thật.",
+    "bio":"Mình đi lên từ backend Laravel rồi nhận luôn phần hạ tầng: đưa terra lên Kubernetes production, dựng CI/CD, giám sát và tự host LLM trên GPU. Mình thích hạ tầng đơn giản, tự động hoá được và luôn có số liệu để biết nó đang khoẻ.",
+    "now.lbl":"Đang làm","stack.lbl":"Công cụ","clock.lbl":"Giờ Sài Gòn","tl.lbl":"Kinh nghiệm & học vấn","links.lbl":"Kênh khác",
     "c.verify":"Xác thực trên Credly ↗","c.issued":"Cấp","p.visit":"Xem",
-    "contact.title":"Cùng làm gì đó nhé?","contact.sub":"Về AI agent, backend hay Kubernetes, cứ gửi mail. Mình thường trả lời trong ngày.","contact.avail":"Sẵn sàng trao đổi","contact.copy":"Sao chép","contact.copied":"Đã sao chép ✓","contact.loc":"Sài Gòn, Việt Nam",
+    "contact.title":"Cùng làm gì đó nhé?","contact.sub":"Về DevOps, Kubernetes, hạ tầng hay AI agent, cứ gửi mail. Mình thường trả lời trong ngày.","contact.avail":"Sẵn sàng trao đổi","contact.copy":"Sao chép","contact.copied":"Đã sao chép ✓",
+    "l.source":"Mã nguồn trang này",
     "footer":"Host trên GitHub Pages",
     "t.help":"Lệnh: whoami, career, cka --verify, kubectl get pods, projects, contact, clear",
-    "t.whoami":"Nguyễn Văn Hậu, Senior Software Engineer.\nĐang xây AI agent cho I-GLOCAL GROUP và terra. Certified Kubernetes Administrator.",
+    "t.whoami":"Nguyễn Văn Hậu, DevOps / Platform Engineer · CKA.\nVận hành Kubernetes production cho terra, hạ tầng AI agent cho I-GLOCAL GROUP.",
     "t.nf":"không tìm thấy lệnh: ","t.nf2":". Gõ help để xem danh sách.","t.boot":"Chào bạn. Terminal này gõ được thật."
   },
   en:{
     "nav.about":"About","nav.exp":"Journey","nav.cert":"Certification","nav.work":"Work","nav.contact":"Contact",
-    "hero.role":"<b>Senior Software Engineer</b>, now building AI agents for {igl} and {terra}",
+    "hero.role":"<b>DevOps / Platform Engineer</b> running production Kubernetes and AI-agent infrastructure for {igl} and {terra}",
     "me.sub":"Saigon, Vietnam",
-    "bio":"I started on Laravel backends, made Senior a year later, and now focus on building AI agents. I like systems that are simple, stable, and genuinely useful.",
+    "bio":"I came up through Laravel backends and took over the infrastructure: moving terra to production Kubernetes, building CI/CD and monitoring, and self-hosting LLMs on GPUs. I like infrastructure that is simple, automated and always measurable.",
+    "now.lbl":"Now","stack.lbl":"Stack","clock.lbl":"Saigon time","tl.lbl":"Experience & education","links.lbl":"Elsewhere",
     "c.verify":"Verify on Credly ↗","c.issued":"Issued","p.visit":"Visit",
-    "contact.title":"Let’s build something?","contact.sub":"AI agents, backend or Kubernetes, just send an email. I usually reply within a day.","contact.avail":"Open to chat","contact.copy":"Copy","contact.copied":"Copied ✓","contact.loc":"Saigon, Vietnam",
+    "contact.title":"Let’s build something?","contact.sub":"DevOps, Kubernetes, infrastructure or AI agents, just send an email. I usually reply within a day.","contact.avail":"Open to chat","contact.copy":"Copy","contact.copied":"Copied ✓",
+    "l.source":"Source of this page",
     "footer":"Hosted on GitHub Pages",
     "t.help":"Commands: whoami, career, cka --verify, kubectl get pods, projects, contact, clear",
-    "t.whoami":"Nguyễn Văn Hậu, Senior Software Engineer.\nBuilding AI agents for I-GLOCAL GROUP and terra. Certified Kubernetes Administrator.",
+    "t.whoami":"Nguyễn Văn Hậu, DevOps / Platform Engineer · CKA.\nRunning production Kubernetes for terra and AI-agent infrastructure for I-GLOCAL GROUP.",
     "t.nf":"command not found: ","t.nf2":". Type help for the list.","t.boot":"Hi there. This terminal actually works."
   }
 };
@@ -463,7 +561,6 @@ window.logoOk = img => { if (img.naturalWidth > 1) img.parentNode.classList.add(
 window.logoNext = img => { const n = (img.dataset.next || "").split("|").filter(Boolean); if (!n.length){ img.remove(); return; } img.dataset.next = n.slice(1).join("|"); img.src = n[0]; };
 const orgHTML = (o, size) => { const inner = `${logo(o.logo, size)}<span>${esc(pick(o.name))}</span>`;
   return pick(o.url) ? `<a class="org-i" href="${esc(pick(o.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span class="org-i">${inner}</span>`; };
-const linkOr = (text, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 
 /* Project illustrations (original, generic) */
 const VIZ = {
@@ -499,7 +596,7 @@ const VIZ = {
       <rect x="190" y="${y - 5}" width="${120 * w}" height="10" rx="5" fill="${col}" class="bar" style="animation-delay:${.15 * i}s"/>
       <circle cx="334" cy="${y}" r="8" fill="#E6FAF2"/><path d="M330 ${y} l3 3 5-6" stroke="#12B886" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }).join("");
     const cols = [.45,.6,.52,.7,.66,.85].map((h,i) => `<rect x="${86 + i * 22}" y="${238 - 44 * h}" width="12" height="${44 * h}" rx="3" fill="${i === 5 ? "#12B886" : "#BDEFD9"}" class="cbar" style="animation-delay:${.08 * i}s"/>`).join("");
-    return `<svg viewBox="0 0 440 262" preserveAspectRatio="xMidYMid meet">
+    return `<svg viewBox="40 14 360 250" preserveAspectRatio="xMidYMid meet">
       <rect x="60" y="28" width="320" height="222" rx="18" fill="#fff" stroke="#D7EFE5"/>
       <text x="78" y="60" font-size="15" font-weight="700" fill="#0E1526" font-family="Be Vietnam Pro, system-ui, sans-serif">Payroll run</text>
       <rect x="294" y="44" width="68" height="24" rx="12" fill="#E6FAF2"/><text x="328" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B7A5A" font-family="Be Vietnam Pro, system-ui, sans-serif">Done</text>
@@ -512,22 +609,22 @@ const VIZ = {
   },
   pdf: () => {
     const lines = [0,1,2,3,4,5,6,7].map(i => `<rect x="62" y="${78 + i * 15}" width="${[96,88,100,70,94,82,98,60][i]}" height="6" rx="3" fill="#E6E9F0"/>`).join("");
-    return `<svg viewBox="0 0 440 262" preserveAspectRatio="xMidYMid meet">
+    return `<svg viewBox="30 14 384 228" preserveAspectRatio="xMidYMid meet">
       <g><rect x="44" y="30" width="140" height="196" rx="12" fill="#fff" stroke="#F3D9CC"/>
         <rect x="58" y="44" width="38" height="18" rx="5" fill="#FF6B5B"/><text x="77" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Be Vietnam Pro, system-ui, sans-serif">PDF</text>
         ${lines}
         <rect x="62" y="206" width="50" height="8" rx="3" fill="#FFD9C9"/>
         <rect x="48" y="66" width="132" height="2.5" rx="1" fill="#FF8A5B" class="scan"/></g>
-      <g transform="translate(206 128)"><circle r="18" fill="#fff" stroke="#F3D9CC"/><path d="M-6 0h12m-5-5 5 5-5 5" stroke="#FF8A5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(210 128)"><circle r="18" fill="#fff" stroke="#F3D9CC"/><path d="M-6 0h12m-5-5 5 5-5 5" stroke="#FF8A5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
       <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5">
-        <rect x="236" y="30" width="164" height="196" rx="12" fill="#0E1526"/>
-        <text x="252" y="62" fill="#8FB0FF" class="typing"># Report</text>
-        <text x="252" y="86" fill="#8FB0FF" class="typing">## Overview</text>
-        <text x="252" y="110" fill="#DCE3F1">Paragraph text …</text>
-        <text x="252" y="134" fill="#4BE0A6">- item one</text>
-        <text x="252" y="158" fill="#4BE0A6">- item two</text>
-        <text x="252" y="182" fill="#DCE3F1">| a | b | c |</text>
-        <text x="252" y="204" fill="#7D879B">|---|---|---|</text>
+        <rect x="236" y="30" width="164" height="196" rx="12" fill="#fff" stroke="#F3D9CC"/>
+        <text x="252" y="62" fill="#2F6BFF" class="typing"># Report</text>
+        <text x="252" y="86" fill="#2F6BFF" class="typing">## Overview</text>
+        <text x="252" y="110" fill="#2A3346">Paragraph text …</text>
+        <text x="252" y="134" fill="#0EA371">- item one</text>
+        <text x="252" y="158" fill="#0EA371">- item two</text>
+        <text x="252" y="182" fill="#2A3346">| a | b | c |</text>
+        <text x="252" y="204" fill="#8A93A6">|---|---|---|</text>
       </g></svg>`;
   }
 };
@@ -536,22 +633,29 @@ function render(){
   document.documentElement.lang = lang;
   $("#langBtn").textContent = lang === "vi" ? "EN" : "VI";
   $$("[data-i18n]").forEach(el => el.textContent = tx(el.dataset.i18n));
-  $("#heroRole").innerHTML = tx("hero.role").replace("{igl}", orgHTML({name:"I-GLOCAL", logo:"igl", url:LINKS.igl}, "sm")).replace("{terra}", orgHTML({name:"terra", logo:"terra", url:LINKS.terra}, "sm"));
+  $("#heroRole").innerHTML = tx("hero.role").replace("{igl}", orgHTML({name:"I-GLOCAL", logo:"igl", url:LINKS.igl})).replace("{terra}", orgHTML({name:"terra", logo:"terra", url:LINKS.terra}));
   $("#pname").textContent = PROFILE.name;
   $("#skills").innerHTML = SKILLS.map(([s,c]) => `<span class="tag${c ? " " + c : ""}">${esc(s)}</span>`).join("");
 
-  $("#tl").innerHTML = `<span class="fill" id="fill"></span>` + EXPERIENCE.map(e => `
-    <li class="rv${e.now ? " now" : ""}">${pick(e.when) ? `<span class="when">${esc(pick(e.when))}</span>` : ""}
+  const now = EXPERIENCE.find(e => e.now) || EXPERIENCE[0];
+  $("#nowTitle").textContent = pick(now.title);
+  $("#nowOrgs").innerHTML = now.orgs.map(o => orgHTML(o)).join('<span class="amp">&amp;</span>');
+  $("#nowDesc").textContent = pick(now.desc);
+
+  $("#tl").innerHTML = EXPERIENCE.map(e => `
+    <li class="${e.now ? "now" : ""}">${pick(e.when) ? `<span class="when">${esc(pick(e.when))}</span>` : ""}
       <h3>${esc(pick(e.title))}</h3><p class="org">${e.orgs.map(o => orgHTML(o)).join('<span class="amp">&amp;</span>')}</p>${pick(e.desc) ? `<p class="d">${esc(pick(e.desc))}</p>` : ""}</li>`).join("");
 
   $("#cShort").textContent = CERT.short; $("#cName").textContent = CERT.name; $("#cName2").textContent = CERT.name;
+  $("#cBadge").textContent = CERT.short;
   $("#cHolder").textContent = PROFILE.name; $("#cIssuer").innerHTML = orgHTML({name:CERT.issuer, logo:"lf"});
-  $("#cMeta").textContent = [CERT.issued && `${tx("c.issued")} ${CERT.issued}`, CERT.id && `ID ${CERT.id}`].filter(Boolean).join("   ");
-  $("#cDomains").innerHTML = ["Cluster Architecture","Workloads & Scheduling","Services & Networking","Storage","Troubleshooting"].map(d => `<span class="tag">${d}</span>`).join("");
+  $("#cMeta").innerHTML = [CERT.issued && `<span>${esc(tx("c.issued"))} ${esc(CERT.issued)}</span>`, CERT.id && `<span>ID ${esc(CERT.id)}</span>`].filter(Boolean).join("");
+  if (CERT.verifyUrl) $("#ccard").href = CERT.verifyUrl;
+  $("#cDomains").innerHTML = CERT.domains.map(d => `<span class="tag">${esc(d)}</span>`).join("");
   const vb = $("#cVerify"); vb.textContent = tx("c.verify"); vb.style.display = CERT.verifyUrl ? "" : "none"; if (CERT.verifyUrl) vb.href = CERT.verifyUrl;
 
   $("#projects").innerHTML = PROJECTS.map(p => `
-    <article class="proj rv${p.wide ? " wide" : ""}">
+    <article class="tile lift proj rv ${p.wide ? "wide" : "side"}">
       <div class="viz" style="--g:${p.g}" aria-hidden="true">${VIZ[p.viz] ? VIZ[p.viz]() : ""}</div>
       <div class="pbody">
         <div class="ptop">${p.logo ? logo(p.logo, "lg") : `<div class="dot">${p.icon}</div>`}
@@ -563,10 +667,10 @@ function render(){
       ${pick(p.url) ? `<span class="arr" aria-hidden="true">↗</span><a class="go" href="${esc(pick(p.url))}" target="_blank" rel="noopener" aria-label="${esc(tx("p.visit"))} ${esc(pick(p.name))}"></a>` : ""}
     </article>`).join("");
 
-  fitNodes(); renderContact(); observe(); onScroll();
+  fitNodes(); renderContact(); observe();
 }
 
-/* Đo chữ thật rồi vẽ lại khung pill trong sơ đồ (ước lượng theo số ký tự bị lệch) */
+/* Đo chữ thật rồi vẽ lại khung pill trong sơ đồ */
 function fitNodes(){
   $$(".viz g.node[data-cx]").forEach(g => {
     const t = g.querySelector("text"), r = g.querySelector("rect"), c = g.querySelector("circle");
@@ -579,25 +683,25 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNodes);
 
 /* Contact */
 const MAIL_IC = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>`;
-const PIN_IC = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+const CODE_IC = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>`;
 function renderContact(){
   const m = $("#mail"); m.innerHTML = MAIL_IC + esc(PROFILE.email); m.href = "mailto:" + PROFILE.email;
   $("#copyBtn").textContent = tx("contact.copy"); $("#copyBtn").classList.remove("done");
   const arr = `<span class="go2" aria-hidden="true">↗</span>`;
-  const rows = [
-    PROFILE.github && `<li><a href="${esc(PROFILE.github)}" target="_blank" rel="noopener"><span class="ic">${logo("github")}</span><span class="t"><b>GitHub</b><span>${esc(PROFILE.github.replace(/^https?:\/\//, ""))}</span></span>${arr}</a></li>`,
-    PROFILE.linkedin && `<li><a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener"><span class="ic">${logo("linkedin")}</span><span class="t"><b>LinkedIn</b><span>${esc(PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</span></span>${arr}</a></li>`,
-    CERT.verifyUrl && `<li><a href="${esc(CERT.verifyUrl)}" target="_blank" rel="noopener"><span class="ic">${logo("credly")}</span><span class="t"><b>Credly</b><span>${esc(CERT.short)}, ${esc(CERT.id || CERT.name)}</span></span>${arr}</a></li>`,
-    `<li><div class="row"><span class="ic">${PIN_IC}</span><span class="t"><b>${esc(tx("contact.loc"))}</b><span id="ctime"></span></span></div></li>`
+  const row = (href, ic, b, s) => `<li><a href="${esc(href)}" target="_blank" rel="noopener"><span class="ic">${ic}</span><span class="t"><b>${esc(b)}</b><span>${esc(s)}</span></span>${arr}</a></li>`;
+  $("#clinks").innerHTML = [
+    PROFILE.github && row(PROFILE.github, logo("github"), "GitHub", PROFILE.github.replace(/^https?:\/\//, "")),
+    PROFILE.linkedin && row(PROFILE.linkedin, logo("linkedin"), "LinkedIn", PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, "")),
+    CERT.verifyUrl && row(CERT.verifyUrl, logo("credly"), "Credly", `${CERT.short}, ${CERT.id || CERT.name}`),
+    LINKS.source && row(LINKS.source, CODE_IC, tx("l.source"), LINKS.source.replace(/^https?:\/\//, ""))
   ].filter(Boolean).join("");
-  $("#clinks").innerHTML = rows; ctick();
 }
-function ctick(){
-  const el = $("#ctime"); if (!el) return;
-  const t = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Ho_Chi_Minh"}).format(new Date());
-  el.textContent = `${t} (GMT+7)`;
+function clock(){
+  const p = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Ho_Chi_Minh"}).formatToParts(new Date());
+  const h = p.find(x => x.type === "hour").value, mi = p.find(x => x.type === "minute").value;
+  $("#bigclock").innerHTML = `${h}<span class="col">:</span>${mi}`;
 }
-setInterval(ctick, 20000);
+setInterval(clock, 15000);
 $("#copyBtn").onclick = async () => {
   const b = $("#copyBtn");
   try { await navigator.clipboard.writeText(PROFILE.email); }
@@ -613,19 +717,24 @@ if (PROFILE.avatar) av.src = PROFILE.avatar;
 
 $("#langBtn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; store.set("lang", lang); render(); };
 
-/* Scroll */
-function onScroll(){
-  $("#nav").classList.toggle("solid", scrollY > innerHeight * .5);
-  const tl = $("#tl"), f = $("#fill");
-  if (tl && f){ const r = tl.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .65 - r.top) / r.height)); f.style.height = (p * (r.height - 20)) + "px"; }
-}
-addEventListener("scroll", onScroll, {passive:true});
+/* Reveal + active screen */
 let io;
 function observe(){
   if (RM || !("IntersectionObserver" in window)){ $$(".rv").forEach(e => e.classList.add("in")); return; }
   io && io.disconnect();
-  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){
+    const sib = [...e.target.parentNode.children].filter(x => x.classList.contains("rv"));
+    e.target.style.transitionDelay = Math.min(sib.indexOf(e.target), 6) * 60 + "ms";
+    e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -6% 0px"});
   $$(".rv:not(.in)").forEach(e => io.observe(e));
+}
+const screens = $$(".screen");
+if ("IntersectionObserver" in window){
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){
+    const id = e.target.id;
+    $$("#navlinks a, #dots a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+  } }), {threshold:.5});
+  screens.forEach(s => so.observe(s));
 }
 
 /* Cert card tilt */
@@ -634,7 +743,7 @@ if (!RM){
   card.addEventListener("pointermove", e => {
     const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     card.classList.add("live");
-    card.style.setProperty("--ry", ((x - .5) * 16) + "deg"); card.style.setProperty("--rx", ((.5 - y) * 12) + "deg");
+    card.style.setProperty("--ry", ((x - .5) * 12) + "deg"); card.style.setProperty("--rx", ((.5 - y) * 9) + "deg");
     card.style.setProperty("--sx", (x * 100) + "%"); card.style.setProperty("--sy", (y * 100) + "%");
   });
   card.addEventListener("pointerleave", () => { card.classList.remove("live"); card.style.setProperty("--rx","0deg"); card.style.setProperty("--ry","0deg"); });
@@ -659,7 +768,7 @@ const CMDS = {
   contact: () => line(`<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`),
   "kubectl get pods": () => {
     line("NAME                      READY  STATUS   AGE", "dim pre");
-    [["agent-gateway-6c9f-k2x","1/1","2d"],["mcp-hub-7d4b-q8m","1/1","5d"],["terra-api-5b8f-pq7","2/2","9d"],["vllm-qwen3-coder-0","1/1","21d"],["coffee-0","1/1","∞"]]
+    [["backend-api-5b8f-pq7","1/1","9d"],["worker-salary-7c4d-m2x","1/1","9d"],["schedule-6f9b-k8s","1/1","9d"],["fastmcp-oauth-7d4b-q8m","1/1","5d"],["mcp-grafana-58c6-zt2","1/1","5d"],["coffee-0","1/1","∞"]]
       .forEach(([n,r,a]) => line(`${n.padEnd(26)}${r.padEnd(7)}<span class="ok">Running</span>  ${a}`, "pre"));
   },
   clear: () => out.innerHTML = ""
@@ -679,22 +788,22 @@ cmd.addEventListener("keydown", e => {
 $("#term").addEventListener("click", e => { if (!e.target.closest("button,a")) cmd.focus({preventScroll:true}); });
 $$("[data-cmd]").forEach(b => b.onclick = () => run(b.dataset.cmd));
 
-/* Hero garden: bright pebbles */
+/* Hero garden: bright pebbles inside the hero tile */
 const cv = $("#garden"), ctx = cv.getContext("2d");
 let W = 0, H = 0, running = false, t0 = performance.now();
 const GAP = 12;
 const stones = [
-  { fx:.74, fy:.30, r:40, rings:6, c:["#CFE0FF","#6E9BFF"] },
-  { fx:.57, fy:.60, r:24, rings:4, c:["#C9F5E4","#2FC796"] },
-  { fx:.90, fy:.64, r:17, rings:3, c:["#FFE0D2","#FF8A5B"] }
+  { fx:.80, fy:.30, r:40, rings:6, c:["#CFE0FF","#6E9BFF"] },
+  { fx:.64, fy:.62, r:24, rings:4, c:["#C9F5E4","#2FC796"] },
+  { fx:.92, fy:.74, r:17, rings:3, c:["#FFE0D2","#FF8A5B"] }
 ];
 const cur = { x:0, y:0, tx:0, ty:0, r:13, rings:4, live:false, last:0, s:0, c:["#FFFFFF","#2F6BFF"] };
 function resize(){
   const dpr = Math.min(devicePixelRatio || 1, 2);
   W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
   const narrow = W < 700, k = narrow ? .72 : 1;
-  stones.forEach((s,i) => { s.x = (narrow ? [.72,.36,.86][i] : s.fx) * W; s.y = (narrow ? [.20,.33,.42][i] : s.fy) * H; s.rr = s.r * k; s.zone = s.rr + s.rings * GAP + GAP * .5; });
-  if (!cur.x){ cur.x = cur.tx = W * .5; cur.y = cur.ty = H * .4; }
+  stones.forEach((s,i) => { s.x = (narrow ? [.74,.40,.88][i] : s.fx) * W; s.y = (narrow ? [.22,.34,.44][i] : s.fy) * H; s.rr = s.r * k; s.zone = s.rr + s.rings * GAP + GAP * .5; });
+  if (!cur.x){ cur.x = cur.tx = W * .6; cur.y = cur.ty = H * .4; }
   if (RM) draw(0);
 }
 function pebble(s, rot){
@@ -720,7 +829,7 @@ function draw(t){
       ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, Math.PI * 2); ctx.stroke();
     }
   });
-  ctx.strokeStyle = "rgba(47,107,255,.13)";
+  ctx.strokeStyle = "rgba(47,107,255,.12)";
   const z2 = all.map(s => s.zone * s.zone);
   for (let y = GAP / 2; y < H; y += GAP){
     ctx.beginPath(); let pen = false;
@@ -739,7 +848,7 @@ function draw(t){
 function loop(now){
   if (!running) return;
   const t = now - t0;
-  if (!cur.live || now - cur.last > 4000){ cur.tx = W * (.42 + .22 * Math.sin(t * .00023)); cur.ty = H * (.42 + .16 * Math.sin(t * .00031 + 1)); }
+  if (!cur.live || now - cur.last > 4000){ cur.tx = W * (.58 + .2 * Math.sin(t * .00023)); cur.ty = H * (.42 + .16 * Math.sin(t * .00031 + 1)); }
   cur.x += (cur.tx - cur.x) * .07; cur.y += (cur.ty - cur.y) * .07; cur.s += (1 - cur.s) * .05;
   draw(t); requestAnimationFrame(loop);
 }
@@ -749,10 +858,10 @@ hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect()
 hero.addEventListener("pointerleave", () => { cur.live = false; });
 new IntersectionObserver(es => es[0].isIntersecting ? start() : (running = false)).observe(hero);
 document.addEventListener("visibilitychange", () => document.hidden ? (running = false) : start());
-addEventListener("resize", resize);
+if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv); else addEventListener("resize", resize);
 
 /* Boot */
-render(); resize(); start();
+render(); clock(); resize(); start();
 line(esc(tx("t.boot")), "dim");
 (function boot(){
   const first = "career";
