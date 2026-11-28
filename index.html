@@ -86,6 +86,9 @@ img{max-width:100%;display:block}
 .hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
 .chip{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:600;padding:5px 13px 5px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px -10px rgba(47,107,255,.45);transition:transform .2s}
 .chip:hover{transform:translateY(-1px)}
+.chip{white-space:nowrap;line-height:1.25;color:var(--ink);max-width:100%}
+.chip b.k{font:600 11.5px/1 var(--mono);letter-spacing:.04em;color:#fff;background:var(--accent);padding:4px 7px;border-radius:7px}
+.chip .short{display:none}
 .hint{font:500 11.5px var(--mono);color:var(--faint);letter-spacing:.06em}
 .name{font-weight:700;font-size:clamp(46px,6.4vw,112px);line-height:.95;letter-spacing:-.055em;margin:0}
 .name .l{display:block;overflow:hidden;padding:.28em 0 .08em}
@@ -177,7 +180,7 @@ a.org-i:hover span{color:var(--accent)}
 .tbar i{width:11px;height:11px;border-radius:50%}
 .tbar i:nth-child(1){background:#FF6B5B}.tbar i:nth-child(2){background:#FFC23D}.tbar i:nth-child(3){background:#2BD27E}
 .tbar span{margin-left:8px;font:12px var(--mono);color:var(--faint)}
-.out{flex:1 1 0;min-height:200px;overflow:auto;padding:14px 18px 6px;font:13px/1.75 var(--mono);color:var(--ink2)}
+.out{flex:1 1 0;min-height:200px;overflow:auto;scrollbar-width:thin;scrollbar-color:#D5DCEA transparent;padding:14px 18px 6px;font:13px/1.75 var(--mono);color:var(--ink2)}
 .ln{white-space:pre-wrap;word-break:break-word}.ln.pre{white-space:pre;word-break:normal}
 .dim{color:var(--faint)}.ok{color:#0EA371}.hl{color:var(--accent)}
 .out a{color:var(--accent)}
@@ -285,13 +288,57 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   .screen{padding:70px 0 8px}
   #top{padding-top:74px}
   .hero{min-height:min(78svh,620px)}
-  .s-cert{height:230px}
+  .s-cert{min-height:230px}
+  .ccard{min-height:230px}
   .proj.side{flex-direction:column}
   .proj.side .viz{flex:none;min-height:220px}
   .s-certinfo{grid-template-columns:auto 1fr}
   .s-certinfo .btn{grid-column:1/-1;justify-self:start}
   .s-term{min-height:440px}
   .hero .hint{display:none}
+}
+@media (max-width:599px){
+  :root{--r:22px;--gap:12px}
+  body{font-size:15px}
+  .wrap{padding:0 14px}
+  .nav .wrap{height:56px}
+  .screen{padding:62px 0 6px}
+  #top{padding-top:66px}
+  .shead{margin:14px 2px 10px}
+  .shead h2{font-size:26px}
+  .tile{padding:18px}
+  .hero{min-height:min(calc(100svh - 84px),560px);padding:18px}
+  .hero::after{background:linear-gradient(to top,rgba(251,252,255,.97) 0%,rgba(251,252,255,.85) 38%,rgba(251,252,255,0) 70%)}
+  .name{font-size:clamp(44px,14vw,60px)}
+  .role{font-size:15px;margin-top:12px}
+  .ccard .big{font-size:52px}
+  .s-now h3{font-size:21px}
+  .bigclock{font-size:40px}
+  .tl{padding-left:26px}
+  .tl li::before{left:-26px}
+  .tl p.d,.proj p.d{font-size:14px}
+  .s-term{min-height:360px}
+  .out{font-size:11.5px;padding:12px 14px 4px}
+  .ln.pre{white-space:pre-wrap;word-break:break-word}
+  .s-clock .avail{margin-top:14px}
+  .inrow{padding:6px 14px 10px}
+  .chips{padding:0 14px 14px}
+  .proj.wide .viz,.proj.side .viz{min-height:190px}
+  .s-contact{padding:24px 20px}
+  .s-contact h2{font-size:34px;margin:14px 0 10px}
+  .s-contact > p{font-size:15px;margin-bottom:20px}
+  .mailrow{flex-direction:column;align-items:stretch}
+  .mailbig,.copy{justify-content:center;text-align:center}
+  .mailbig{font-size:15px;padding:13px 16px;word-break:break-all}
+  .rings{width:320px;right:-140px;bottom:-170px}
+  .s-certinfo{grid-template-columns:1fr;gap:12px}
+  .s-certinfo .badge{width:52px;height:52px;border-radius:15px;font-size:16px}
+  .s-certinfo .btn{justify-self:stretch;justify-content:center}
+  footer{flex-direction:column;gap:4px;align-items:center;padding:14px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:420px){
+  .chip .full{display:none}
+  .chip .short{display:inline}
 }
 @media (min-width:600px) and (max-width:899px){
   .bento,#top .bento,#exp .bento,#work .bento,#contact .bento{grid-template-columns:1fr 1fr}
@@ -330,7 +377,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
           <div class="top">
             <a class="chip" href="#contact">
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12B886"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Certified Kubernetes Administrator
+              <b class="k">CKA</b><span class="full">Certified Kubernetes Administrator</span><span class="short">Kubernetes Administrator</span>
             </a>
             <span class="hint">01 / 04</span>
           </div>
@@ -473,8 +520,8 @@ const LINKS = {
 // Logos load in order: your own file in assets/logos/ (if present) → the site's official icon → a monogram.
 const LOGOS = {
   igl:   { domains:["i-glocal.com"],                       mono:"IGL", color:"#2F6BFF" },
-  terra: { src:"assets/logos/terra.png", domains:["client.terra-plat.vn","terra-plat.vn"], mono:"t",   color:"#12B886" },
-  hcmus: { src:"assets/logos/hcmus.png", domains:["hcmus.edu.vn","tuyensinh.hcmus.edu.vn"], mono:"US",  color:"#0E5BA8" },
+  terra: { src:"assets/logos/terra.png?v=2", domains:["client.terra-plat.vn","terra-plat.vn"], mono:"t",   color:"#12B886" },
+  hcmus: { src:"assets/logos/hcmus.png?v=2", domains:["hcmus.edu.vn","tuyensinh.hcmus.edu.vn"], mono:"US",  color:"#0E5BA8" },
   lf:    { domains:["linuxfoundation.org"],      mono:"LF",  color:"#0E1526" },
   github:  { domains:["github.com"],   mono:"GH", color:"#24292F" },
   credly:  { domains:["credly.com"],   mono:"Cr", color:"#FF6B00" },
@@ -521,7 +568,7 @@ const I18N = {
     "nav.about":"Giới thiệu","nav.exp":"Hành trình","nav.cert":"Chứng chỉ","nav.work":"Dự án","nav.contact":"Liên hệ",
     "hero.role":"<b>DevOps / Platform Engineer</b>, vận hành Kubernetes production và hạ tầng AI agent cho {igl} và {terra}",
     "me.sub":"Sài Gòn, Việt Nam",
-    "bio":"Mình đi lên từ backend Laravel rồi nhận luôn phần hạ tầng: đưa terra lên Kubernetes production, dựng CI/CD, giám sát và tự host LLM trên GPU. Mình thích hạ tầng đơn giản, tự động hoá được và luôn có số liệu để biết nó đang khoẻ.",
+    "bio":"Từ backend Laravel chuyển sang làm hạ tầng. Mình vận hành terra trên Kubernetes, dựng CI/CD và giám sát, tự host LLM trên GPU. Mình thích mọi thứ đơn giản, tự động và đo được.",
     "now.lbl":"Đang làm","stack.lbl":"Công cụ","clock.lbl":"Giờ Sài Gòn","tl.lbl":"Kinh nghiệm & học vấn","links.lbl":"Kênh khác",
     "c.verify":"Xác thực trên Credly ↗","c.issued":"Cấp","p.visit":"Xem",
     "contact.title":"Cùng làm gì đó nhé?","contact.sub":"Về DevOps, Kubernetes, hạ tầng hay AI agent, cứ gửi mail. Mình thường trả lời trong ngày.","contact.avail":"Sẵn sàng trao đổi","contact.copy":"Sao chép","contact.copied":"Đã sao chép ✓",
@@ -535,7 +582,7 @@ const I18N = {
     "nav.about":"About","nav.exp":"Journey","nav.cert":"Certification","nav.work":"Work","nav.contact":"Contact",
     "hero.role":"<b>DevOps / Platform Engineer</b> running production Kubernetes and AI-agent infrastructure for {igl} and {terra}",
     "me.sub":"Saigon, Vietnam",
-    "bio":"I came up through Laravel backends and took over the infrastructure: moving terra to production Kubernetes, building CI/CD and monitoring, and self-hosting LLMs on GPUs. I like infrastructure that is simple, automated and always measurable.",
+    "bio":"Backend developer turned infrastructure engineer. I run terra on Kubernetes, set up CI/CD and monitoring, and host our own LLMs on GPUs. I keep things simple, automated and measurable.",
     "now.lbl":"Now","stack.lbl":"Stack","clock.lbl":"Saigon time","tl.lbl":"Experience & education","links.lbl":"Elsewhere",
     "c.verify":"Verify on Credly ↗","c.issued":"Issued","p.visit":"Visit",
     "contact.title":"Let’s build something?","contact.sub":"DevOps, Kubernetes, infrastructure or AI agents, just send an email. I usually reply within a day.","contact.avail":"Open to chat","contact.copy":"Copy","contact.copied":"Copied ✓",
@@ -557,7 +604,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const logo = (key, size) => { const l = LOGOS[key]; if (!l) return "";
   const srcs = [...(l.src ? [l.src] : []), ...(l.domains || []).map(d => `https://www.google.com/s2/favicons?domain=${d}&sz=128`)];
   return `<span class="logo${size ? " " + size : ""}" style="--c:${l.color}"><b>${esc(l.mono)}</b>${srcs.length ? `<img src="${esc(srcs[0])}" data-next="${esc(srcs.slice(1).join("|"))}" alt="" referrerpolicy="no-referrer" onload="logoOk(this)" onerror="logoNext(this)">` : ""}</span>`; };
-window.logoOk = img => { if (img.naturalWidth > 1) img.parentNode.classList.add("has"); else logoNext(img); };
+// Google trả icon quả địa cầu 16px khi không có favicon: coi ảnh ≤16px là lỗi, chuyển sang nguồn kế / chữ viết tắt
+window.logoOk = img => { if (img.naturalWidth > 16) img.parentNode.classList.add("has"); else logoNext(img); };
 window.logoNext = img => { const n = (img.dataset.next || "").split("|").filter(Boolean); if (!n.length){ img.remove(); return; } img.dataset.next = n.slice(1).join("|"); img.src = n[0]; };
 const orgHTML = (o, size) => { const inner = `${logo(o.logo, size)}<span>${esc(pick(o.name))}</span>`;
   return pick(o.url) ? `<a class="org-i" href="${esc(pick(o.url))}" target="_blank" rel="noopener">${inner}</a>` : `<span class="org-i">${inner}</span>`; };
@@ -683,6 +731,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNodes);
 
 /* Contact */
 const MAIL_IC = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>`;
+const BADGE_IC = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.8 1.8L14.8 7.3"/><path d="M8.5 14.2 7 21l5-2.6 5 2.6-1.5-6.8"/></svg>`;
 const CODE_IC = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>`;
 function renderContact(){
   const m = $("#mail"); m.innerHTML = MAIL_IC + esc(PROFILE.email); m.href = "mailto:" + PROFILE.email;
@@ -692,7 +741,7 @@ function renderContact(){
   $("#clinks").innerHTML = [
     PROFILE.github && row(PROFILE.github, logo("github"), "GitHub", PROFILE.github.replace(/^https?:\/\//, "")),
     PROFILE.linkedin && row(PROFILE.linkedin, logo("linkedin"), "LinkedIn", PROFILE.linkedin.replace(/^https?:\/\/(www\.)?/, "")),
-    CERT.verifyUrl && row(CERT.verifyUrl, logo("credly"), "Credly", `${CERT.short}, ${CERT.id || CERT.name}`),
+    CERT.verifyUrl && row(CERT.verifyUrl, BADGE_IC, "Credly", `${CERT.short}, ${CERT.id || CERT.name}`),
     LINKS.source && row(LINKS.source, CODE_IC, tx("l.source"), LINKS.source.replace(/^https?:\/\//, ""))
   ].filter(Boolean).join("");
 }
